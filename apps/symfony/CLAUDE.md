@@ -43,6 +43,9 @@ Presentation и Infrastructure поверх `core`. Бизнес-логики з
   в секунду, при потере соединения закрываются с кодом 1012), `RabbitMqConnection` собирает обходы `thesis/amqp` для
   отправителя и подписчика, `Infrastructure/StderrLogger` пишет лог без контекста (в нём бывают объекты запросов).
   Копии в двух приложениях сверяет `make compare-infrastructure`.
+- Раздача поста порциями: `RedisFeedEventPublisher` реализует и `FeedFanOutQueue` (`enqueue` пробрасывает ошибку Redis);
+  воркер получает отдельный его экземпляр на своём соединении. `PdoFriendshipRepository::followersAmong` — один запрос
+  с параметром-массивом по первичному ключу. Число воркеров задаёт `FEED_WORKERS`.
 
 ## Правила
 - Минимальный набор компонентов: http-kernel, routing, dependency-injection

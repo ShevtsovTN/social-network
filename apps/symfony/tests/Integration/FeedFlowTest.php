@@ -71,6 +71,7 @@ final class FeedFlowTest extends TestCase
                 $this->feedCache,
                 $this->postCache,
                 $this->notifications->notifier(),
+                $this->channel->fanOutQueue(),
             ),
         );
     }
@@ -103,6 +104,29 @@ final class FeedFlowTest extends TestCase
             )],
             $this->notifications->takeDelivered(),
         );
+    }
+
+    public function testAPostOfAPopularAuthorIsFannedOutInQueuedBatches(): void
+    {
+        // 501 подписчик: порция из 500 и ещё одна, поставленная воркером в очередь.
+        $followers = range(100, 600);
+        FeedFixture::addUsers($this->storage, ...$followers);
+        foreach ($followers as $follower) {
+            $this->befriend($follower, self::AUTHOR);
+        }
+        $this->processEvents();
+        self::assertSame([], $this->feedIds(600), 'The feed of the last follower is now materialized and empty.');
+        $this->notifications->subscribe(FeedFixture::userId(600));
+        $post = $this->post(self::AUTHOR, 'Пост популярного автора');
+
+        self::assertTrue($this->worker->handle(new ProcessNextFeedEventCommand(0)));
+        self::assertSame([], $this->feedIds(600), 'The first batch does not reach the last follower.');
+        self::assertSame([], $this->notifications->takeDelivered());
+
+        self::assertTrue($this->worker->handle(new ProcessNextFeedEventCommand(0)));
+        self::assertSame([$post->value], $this->feedIds(600));
+        self::assertCount(1, $this->notifications->takeDelivered());
+        self::assertFalse($this->worker->handle(new ProcessNextFeedEventCommand(0)), 'Nothing is left in the queue.');
     }
 
     public function testFirstReadBuildsTheFeedFromTheDatabaseWithoutTheWorker(): void

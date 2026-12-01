@@ -33,7 +33,7 @@
   Один сервис `redis` на оба приложения; ключи, стрим и consumer group разделяет `REDIS_KEY_PREFIX` (`native`, `symfony`).
   `make redis-cli`, `make redis-flush`. Воркеры ленты `worker-native` (`php bin/feed-worker.php`) и `worker-symfony`
   (`php bin/console feed:work`, `user: www-data`: консоль от root оставила бы в `APP_VAR_DIR` файлы, которые php-fpm не перезапишет)
-  на образе и коде приложения: `init: true`, `restart: unless-stopped`, лимиты 1 CPU и 256 МБ у обоих; входят в `make up` и
+  на образе и коде приложения: `init: true`, `restart: unless-stopped`, лимиты 1 CPU и 256 МБ у обоих; число процессов `FEED_WORKERS` (одинаково у обоих, по умолчанию 1); входят в `make up` и
   `make bench-up`; `make worker-restart`, `make worker-logs`. В dev воркер Symfony работает с `APP_ENV=dev`, как `php-symfony`.
 - RabbitMQ (ДЗ «Онлайн-обновление ленты», только compose): сервис `rabbitmq` (`rabbitmq:4.4.1-management`, без своего
   конфига и тома) доставляет новые посты WebSocket-серверам. Учётная запись и лимиты в `.env` (`RABBITMQ_*`), веб-интерфейс

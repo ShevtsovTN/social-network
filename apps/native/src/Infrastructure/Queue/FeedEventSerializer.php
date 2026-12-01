@@ -9,6 +9,7 @@ use SocialNetwork\Core\Application\Feed\Event\FriendAdded;
 use SocialNetwork\Core\Application\Feed\Event\FriendRemoved;
 use SocialNetwork\Core\Application\Feed\Event\PostDeleted;
 use SocialNetwork\Core\Application\Feed\Event\PostEdited;
+use SocialNetwork\Core\Application\Feed\Event\PostFanOutContinued;
 use SocialNetwork\Core\Application\Feed\Event\PostPublished;
 use SocialNetwork\Core\Domain\DomainException;
 use SocialNetwork\Core\Domain\Post\PostId;
@@ -30,6 +31,12 @@ final readonly class FeedEventSerializer
                 'type' => 'post_published',
                 'postId' => $event->postId->value,
                 'authorId' => $event->authorId->value,
+            ],
+            $event instanceof PostFanOutContinued => [
+                'type' => 'post_fan_out_continued',
+                'postId' => $event->postId->value,
+                'authorId' => $event->authorId->value,
+                'afterFollowerId' => $event->afterFollowerId->value,
             ],
             $event instanceof PostEdited => [
                 'type' => 'post_edited',
@@ -62,6 +69,11 @@ final readonly class FeedEventSerializer
         try {
             return match ($fields['type'] ?? null) {
                 'post_published' => new PostPublished(self::postId($fields, 'postId'), self::userId($fields, 'authorId')),
+                'post_fan_out_continued' => new PostFanOutContinued(
+                    self::postId($fields, 'postId'),
+                    self::userId($fields, 'authorId'),
+                    self::userId($fields, 'afterFollowerId'),
+                ),
                 'post_edited' => new PostEdited(self::postId($fields, 'postId')),
                 'post_deleted' => new PostDeleted(self::postId($fields, 'postId'), self::userId($fields, 'authorId')),
                 'friend_added' => new FriendAdded(self::userId($fields, 'userId'), self::userId($fields, 'friendId')),

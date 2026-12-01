@@ -41,6 +41,14 @@ final class InMemoryFriendshipRepository implements FriendshipRepository
         );
     }
 
+    public function followersAmong(UserId $authorId, array $users): array
+    {
+        return array_values(array_filter(
+            $users,
+            fn (UserId $user): bool => isset($this->friends[$user->value][$authorId->value]),
+        ));
+    }
+
     /**
      * @return list<string> id друзей пользователя
      */

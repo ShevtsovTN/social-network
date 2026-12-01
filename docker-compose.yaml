@@ -471,7 +471,10 @@ services:
       REDIS_KEY_PREFIX: native
       RABBITMQ_EXCHANGE: native.feed.posted
     # Воркер не считает argon2id, поэтому ему хватает меньше памяти, чем php-fpm; лимиты одинаковы у обоих воркеров приложений.
+    # Воркеров может быть несколько (одна consumer group, у каждого своё имя по hostname): число задаёт FEED_WORKERS,
+    # одинаково для обоих приложений.
     deploy:
+      replicas: ${FEED_WORKERS:-1}
       resources:
         limits:
           cpus: "1"
@@ -555,6 +558,7 @@ services:
       REDIS_KEY_PREFIX: symfony
       RABBITMQ_EXCHANGE: symfony.feed.posted
     deploy:
+      replicas: ${FEED_WORKERS:-1}
       resources:
         limits:
           cpus: "1"

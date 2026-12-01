@@ -220,6 +220,8 @@ $feedWorker = $once(static fn (): ProcessNextFeedEventHandler => new ProcessNext
         new RedisFeedCache($workerRedisConnection(), $redisKeyspace(), $feedTtlSeconds),
         new RedisPostCache($workerRedisConnection(), $redisKeyspace(), $postTtlSeconds),
         $postNotifier(),
+        // Продолжение раздачи поста воркер ставит в тот же стрим через своё соединение.
+        new RedisFeedEventPublisher($workerRedisConnection(), $redisKeyspace(), new FeedEventSerializer()),
     ),
 ));
 $requestAuthenticator = $once(static fn (): RequestAuthenticator => new RequestAuthenticator(

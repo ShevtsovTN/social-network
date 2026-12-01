@@ -6,6 +6,7 @@ namespace SocialNetwork\SymfonyApp\Tests\Integration;
 
 use SocialNetwork\Core\Application\Port\FeedEventConsumer;
 use SocialNetwork\Core\Application\Port\FeedEventPublisher;
+use SocialNetwork\Core\Application\Port\FeedFanOutQueue;
 use SocialNetwork\CoreContract\FeedEventChannel;
 use SocialNetwork\SymfonyApp\Infrastructure\Queue\FeedEventSerializer;
 use SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventConsumer;
@@ -37,5 +38,10 @@ final readonly class RedisFeedEventChannel implements FeedEventChannel
     public function consumer(): FeedEventConsumer
     {
         return $this->consumer;
+    }
+
+    public function fanOutQueue(): FeedFanOutQueue
+    {
+        return $this->publisher;
     }
 }

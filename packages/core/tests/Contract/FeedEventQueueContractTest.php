@@ -10,6 +10,7 @@ use SocialNetwork\Core\Application\Feed\Event\FriendAdded;
 use SocialNetwork\Core\Application\Feed\Event\FriendRemoved;
 use SocialNetwork\Core\Application\Feed\Event\PostDeleted;
 use SocialNetwork\Core\Application\Feed\Event\PostEdited;
+use SocialNetwork\Core\Application\Feed\Event\PostFanOutContinued;
 use SocialNetwork\Core\Application\Feed\Event\PostPublished;
 
 /**
@@ -36,6 +37,7 @@ abstract class FeedEventQueueContractTest extends TestCase
         yield 'post deleted' => [new PostDeleted(FeedFixture::postId(3), FeedFixture::userId(2))];
         yield 'friend added' => [new FriendAdded(FeedFixture::userId(3), FeedFixture::userId(4))];
         yield 'friend removed' => [new FriendRemoved(FeedFixture::userId(5), FeedFixture::userId(6))];
+        yield 'fan-out continued' => [new PostFanOutContinued(FeedFixture::postId(4), FeedFixture::userId(7), FeedFixture::userId(8))];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('events')]
@@ -49,6 +51,23 @@ abstract class FeedEventQueueContractTest extends TestCase
         self::assertNotNull($received);
         self::assertEquals($event, $received->event);
         self::assertNotSame('', $received->deliveryId);
+    }
+
+    public function testAFanOutTaskWaitsBehindTheEventsAlreadyInTheQueue(): void
+    {
+        $channel = $this->createChannel();
+        $published = new PostPublished(FeedFixture::postId(2), FeedFixture::userId(2));
+        $task = new PostFanOutContinued(FeedFixture::postId(1), FeedFixture::userId(1), FeedFixture::userId(500));
+        $channel->publisher()->publish($published);
+
+        $channel->fanOutQueue()->enqueue($task);
+
+        $delivered = [];
+        while (($received = $channel->consumer()->next(0)) !== null) {
+            $delivered[] = $received->event;
+            $channel->consumer()->acknowledge($received);
+        }
+        self::assertEquals([$published, $task], $delivered);
     }
 
     public function testDeliversEventsInThePublishingOrder(): void

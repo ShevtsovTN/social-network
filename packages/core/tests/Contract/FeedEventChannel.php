@@ -6,6 +6,7 @@ namespace SocialNetwork\CoreContract;
 
 use SocialNetwork\Core\Application\Port\FeedEventConsumer;
 use SocialNetwork\Core\Application\Port\FeedEventPublisher;
+use SocialNetwork\Core\Application\Port\FeedFanOutQueue;
 
 /**
  * Очередь событий ленты с обеих сторон: издатель и потребитель работают над одним и тем же потоком.
@@ -17,4 +18,6 @@ interface FeedEventChannel
     public function publisher(): FeedEventPublisher;
 
     public function consumer(): FeedEventConsumer;
+
+    public function fanOutQueue(): FeedFanOutQueue;
 }

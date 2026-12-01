@@ -163,6 +163,13 @@ services:
       $keyspace: '@redis.keyspace'
       $ttlSeconds: 3600
 
+  # Продолжение раздачи поста воркер ставит в тот же стрим через своё соединение.
+  feed_fan_out_queue.worker:
+    class: SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventPublisher
+    arguments:
+      $connection: '@redis.connection.worker'
+      $keyspace: '@redis.keyspace'
+
   post_cache.worker:
     class: SocialNetwork\SymfonyApp\Infrastructure\Redis\RedisPostCache
     arguments:
@@ -333,6 +340,7 @@ services:
       $feedSource: '@feed_source.primary'
       $feedCache: '@feed_cache.worker'
       $postCache: '@post_cache.worker'
+      $fanOutQueue: '@feed_fan_out_queue.worker'
   SocialNetwork\Core\Application\ApplyFeedEvent\ApplyFeedEvent:
     alias: SocialNetwork\Core\Application\ApplyFeedEvent\ApplyFeedEventHandler
   SocialNetwork\Core\Application\ProcessNextFeedEvent\ProcessNextFeedEventHandler: ~
