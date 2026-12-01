@@ -34,6 +34,10 @@ use SocialNetwork\NativeApp\Infrastructure\Persistence\PrimaryFallbackUserReposi
 use SocialNetwork\NativeApp\Infrastructure\Queue\FeedEventSerializer;
 use SocialNetwork\NativeApp\Infrastructure\Queue\RedisFeedEventConsumer;
 use SocialNetwork\NativeApp\Infrastructure\Queue\RedisFeedEventPublisher;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\PostExchange;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\PostNotificationSerializer;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\RabbitMqPostNotifier;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\RabbitMqSettings;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisConnection;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisFeedCache;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisKeyspace;
@@ -171,6 +175,20 @@ $feedEventPublisher = $once(static fn (): RedisFeedEventPublisher => new RedisFe
 // реплика может отставать, а свежий пост или правка не должны теряться. Подключение к Redis обычное, не постоянное,
 // с таймаутом чтения больше блокирующего ожидания XREADGROUP (5 с), иначе phpredis оборвёт соединение.
 // Зависшее событие (воркер упал на середине) другой экземпляр забирает через 30 с.
+// Новые посты воркер отправляет в RabbitMQ (ДЗ «Онлайн-обновление ленты»): операция ограничена 2 с, после неудачи
+// 10 с попытки не делаются, чтобы недоступный брокер не тормозил обновление лент.
+$postNotifier = $once(static fn (): RabbitMqPostNotifier => new RabbitMqPostNotifier(
+    new RabbitMqSettings(
+        $requireEnv('RABBITMQ_HOST'),
+        (int) $requireEnv('RABBITMQ_PORT'),
+        $requireEnv('RABBITMQ_USER'),
+        $requireEnv('RABBITMQ_PASSWORD'),
+    ),
+    new PostExchange($requireEnv('RABBITMQ_EXCHANGE')),
+    new PostNotificationSerializer(),
+    2.0,
+    10.0,
+));
 $workerRedisConnection = $once(static fn (): RedisConnection => new RedisConnection(
     $requireEnv('REDIS_HOST'),
     (int) $requireEnv('REDIS_PORT'),
@@ -193,6 +211,7 @@ $feedWorker = $once(static fn (): ProcessNextFeedEventHandler => new ProcessNext
         $primaryFeedSource(),
         new RedisFeedCache($workerRedisConnection(), $redisKeyspace(), $feedTtlSeconds),
         new RedisPostCache($workerRedisConnection(), $redisKeyspace(), $postTtlSeconds),
+        $postNotifier(),
     ),
 ));
 $requestAuthenticator = $once(static fn (): RequestAuthenticator => new RequestAuthenticator(

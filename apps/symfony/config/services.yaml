@@ -186,6 +186,25 @@ services:
   SocialNetwork\Core\Application\Port\FeedEventPublisher:
     alias: SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventPublisher
 
+  # Новые посты воркер отправляет в RabbitMQ (ДЗ «Онлайн-обновление ленты»): операция ограничена 2 с, после неудачи
+  # 10 с попытки не делаются, чтобы недоступный брокер не тормозил обновление лент. HTTP-запросы эти сервисы не создают.
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqSettings:
+    arguments:
+      $host: '%env(RABBITMQ_HOST)%'
+      $port: '%env(int:RABBITMQ_PORT)%'
+      $user: '%env(RABBITMQ_USER)%'
+      $password: '%env(RABBITMQ_PASSWORD)%'
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\PostExchange:
+    arguments:
+      $name: '%env(RABBITMQ_EXCHANGE)%'
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\PostNotificationSerializer: ~
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostNotifier:
+    arguments:
+      $operationTimeoutSeconds: 2.0
+      $retryDelaySeconds: 10.0
+  SocialNetwork\Core\Application\Port\PostNotifier:
+    alias: SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostNotifier
+
   SocialNetwork\SymfonyApp\Infrastructure\Security\Argon2PasswordHasher: ~
   SocialNetwork\Core\Application\Port\PasswordHasher:
     alias: SocialNetwork\SymfonyApp\Infrastructure\Security\Argon2PasswordHasher

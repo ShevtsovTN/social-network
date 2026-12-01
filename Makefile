@@ -39,10 +39,12 @@ install: ## composer install для core и обоих приложений
 test-core: ## Unit-тесты ядра
 	$(COMPOSE) run --rm --no-deps -w /app/packages/core php-native vendor/bin/phpunit
 
-test-native: ## Интеграционные тесты native (нужен запущенный postgres)
+test-native: ## Интеграционные тесты native (нужен запущенный postgres; RabbitMQ поднимается сам)
+	$(COMPOSE) up -d --wait rabbitmq
 	$(COMPOSE) run --rm php-native vendor/bin/phpunit
 
-test-symfony: ## Интеграционные тесты symfony (нужен запущенный postgres)
+test-symfony: ## Интеграционные тесты symfony (нужен запущенный postgres; RabbitMQ поднимается сам)
+	$(COMPOSE) up -d --wait rabbitmq
 	$(COMPOSE) run --rm php-symfony vendor/bin/phpunit
 
 console: ## Консоль Symfony от www-data: make console c="debug:router"

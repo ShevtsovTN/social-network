@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сверка Infrastructure ленты постов и диалогов в apps/native и apps/symfony (make compare-infrastructure).
+# Сверка Infrastructure ленты постов, диалогов и уведомлений о новых постах в apps/native и apps/symfony (make compare-infrastructure).
 #
 # Приложения не зависят друг от друга, поэтому эти классы существуют в двух копиях. По правилам проекта реализации
 # эквивалентны по подходу (одни и те же запросы, Lua-скрипты, TTL, таймауты), иначе нагрузочное сравнение сравнивает
@@ -41,6 +41,14 @@ files=(
     src/Infrastructure/Security/RandomMessageIdGenerator.php
     tests/Integration/PdoMessageRepositoryTest.php
     tests/Integration/RandomMessageIdGeneratorTest.php
+    src/Infrastructure/RabbitMq/RabbitMqSettings.php
+    src/Infrastructure/RabbitMq/PostExchange.php
+    src/Infrastructure/RabbitMq/PostNotificationSerializer.php
+    src/Infrastructure/RabbitMq/RabbitMqPostNotifier.php
+    tests/Integration/RabbitMqPostNotificationChannel.php
+    tests/Integration/UsesRabbitMq.php
+    tests/Integration/RabbitMqPostNotifierTest.php
+    tests/Integration/RabbitMqPostNotifierBehaviourTest.php
 )
 
 normalize() {

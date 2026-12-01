@@ -35,6 +35,10 @@
   (`php bin/console feed:work`, `user: www-data`: консоль от root оставила бы в `APP_VAR_DIR` файлы, которые php-fpm не перезапишет)
   на образе и коде приложения: `init: true`, `restart: unless-stopped`, лимиты 1 CPU и 256 МБ у обоих; входят в `make up` и
   `make bench-up`; `make worker-restart`, `make worker-logs`. В dev воркер Symfony работает с `APP_ENV=dev`, как `php-symfony`.
+- RabbitMQ (ДЗ «Онлайн-обновление ленты», только compose): сервис `rabbitmq` (`rabbitmq:4.4.1-management`, без своего
+  конфига и тома) доставляет новые посты WebSocket-серверам. Учётная запись и лимиты в `.env` (`RABBITMQ_*`), веб-интерфейс
+  :15672. Exchange приложения задаёт `RABBITMQ_EXCHANGE`. php-fpm к нему не подключается; воркеры ленты зависят только
+  от запуска контейнера (`service_started`), чтобы без брокера ленты обновлялись.
 - `monitoring/`: `prometheus.yml` и провижининг Grafana (datasource, дашборды в `grafana/dashboards/`). Сервисы
   (Prometheus, postgres_exporter ×3, redis_exporter, cAdvisor, Grafana) в compose-профиле `monitoring`: `make monitoring-up`; в замеры и
   в обычный `make up` не входят. postgres_exporter ходит под ролью `exporter` (`pg_monitor`, `010_monitoring.sh`), redis_exporter

@@ -7,7 +7,8 @@
   (`UserRepository`, `PasswordHasher`, `TokenIssuer`, `TokenVerifier`, `UserIdGenerator`, `Clock`;
   для ДЗ «Лента постов»: `PostRepository`, `FriendshipRepository`, `FeedSource`, `FeedCache`, `PostCache`,
   `FeedEventPublisher`, `FeedEventConsumer`, `PostIdGenerator`, исключение `CacheUnavailable`;
-  для ДЗ «Шардинг диалогов»: `MessageRepository`, `MessageIdGenerator`).
+  для ДЗ «Шардинг диалогов»: `MessageRepository`, `MessageIdGenerator`;
+  для ДЗ «Онлайн-обновление ленты»: `PostNotifier`).
   Зависит только от Domain.
 - Use cases: `RegisterUser` (возвращает `UserId`), `Login` (возвращает токен, при любой
   неудаче `InvalidCredentials`), `GetUser` (возвращает `User`, иначе `UserNotFound`),
@@ -16,7 +17,8 @@
   иначе `Unauthenticated`), `AddFriend` и `RemoveFriend` (идемпотентны), `CreatePost` (возвращает `PostId`),
   `UpdatePost` и `DeletePost` (чужой и несуществующий пост одинаково `PostNotFound`), `GetPost`, `GetFeed`
   (`list<Post>`; при `CacheUnavailable` читает прямо из БД), `ApplyFeedEvent` (обновляет кэши по `FeedEvent`,
-  идемпотентно), `ProcessNextFeedEvent` (один шаг воркера: получить, применить, подтвердить).
+  идемпотентно; новый пост после обновления лент отправляет всем подписчикам через `PostNotifier` порциями по 500,
+  повтор события отправляет его ещё раз), `ProcessNextFeedEvent` (один шаг воркера: получить, применить, подтвердить).
 - События (`Application\Feed\Event`): `PostPublished`, `PostEdited`, `PostDeleted`, `FriendAdded`, `FriendRemoved`.
   Use cases публикуют их после записи в БД (`FeedEventPublisher` best-effort, не бросает исключений); воркер
   применяет асинхронно. Fan-out пишет только в уже существующие ленты (`FeedCache::mergeIfPresent`), остальные
@@ -56,6 +58,8 @@
   Репозитории ленты (`PostRepository`, `FriendshipRepository`, `FeedSource`) тестируются над общим хранилищем
   `FeedStorage` (друзья ссылаются на пользователей, посты на авторов); очередь событий — парой `FeedEventChannel`
   (издатель и потребитель над одним потоком, неподтверждённое событие доставляется повторно сразу);
+  уведомления о новых постах — `PostNotificationChannel` (отправитель, подключение читателя и всё дошедшее до него;
+  порядок доставки не проверяется);
   `FeedFixture` даёт id, время и посты с возрастающими номерами. Кэши (`FeedCache`, `PostCache`) отличают
   промах (`null`) от пустой ленты (`[]`). Диалоги: `MessageRepositoryContractTest` (репозиторий над пустым хранилищем,
   пользователи в нём не нужны), `MessageIdGeneratorContractTest` (уникальность и порядок id по времени),

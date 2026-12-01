@@ -14,6 +14,7 @@ use SocialNetwork\Core\Application\Port\FeedCache;
 use SocialNetwork\Core\Application\Port\FeedSource;
 use SocialNetwork\Core\Application\Port\FriendshipRepository;
 use SocialNetwork\Core\Application\Port\PostCache;
+use SocialNetwork\Core\Application\Port\PostNotifier;
 use SocialNetwork\Core\Application\Port\PostRepository;
 use SocialNetwork\Core\Domain\Feed\FeedEntry;
 use SocialNetwork\Core\Domain\Feed\FeedLimits;
@@ -35,6 +36,7 @@ final readonly class ApplyFeedEventHandler implements ApplyFeedEvent
         private FeedSource $feedSource,
         private FeedCache $feedCache,
         private PostCache $postCache,
+        private PostNotifier $notifier,
     ) {
     }
 
@@ -64,8 +66,10 @@ final readonly class ApplyFeedEventHandler implements ApplyFeedEvent
 
         $entry = new FeedEntry($post->id, $post->createdAt);
 
-        $this->forEachFollowersBatch($event->authorId, function (array $followers) use ($entry): void {
+        $this->forEachFollowersBatch($event->authorId, function (array $followers) use ($post, $entry): void {
             $this->feedCache->mergeIfPresent($followers, [$entry]);
+            // Сначала лента, потом уведомление. Уведомляются все подписчики, а не только те, чья лента есть в кэше.
+            $this->notifier->notify($post, $followers);
         });
     }
 

@@ -7,10 +7,12 @@
         "ext-pdo": "*",
         "ext-pdo_pgsql": "*",
         "ext-redis": "*",
+        "amphp/amp": "^3.1",
         "social-network/core": "@dev",
         "symfony/console": "^8.1",
         "symfony/framework-bundle": "^8.1",
-        "symfony/yaml": "^8.1"
+        "symfony/yaml": "^8.1",
+        "thesis/amqp": "~1.0.2"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.0"

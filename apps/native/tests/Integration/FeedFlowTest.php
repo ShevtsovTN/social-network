@@ -23,6 +23,7 @@ use SocialNetwork\Core\Application\UpdatePost\UpdatePostCommand;
 use SocialNetwork\Core\Application\UpdatePost\UpdatePostHandler;
 use SocialNetwork\Core\Domain\Post\Post;
 use SocialNetwork\Core\Domain\Post\PostId;
+use SocialNetwork\CoreContract\DeliveredPostNotification;
 use SocialNetwork\CoreContract\FeedFixture;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisFeedCache;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisPostCache;
@@ -30,19 +31,22 @@ use SocialNetwork\NativeApp\Infrastructure\Security\RandomPostIdGenerator;
 use SocialNetwork\NativeApp\Infrastructure\SystemClock;
 
 /**
- * Весь поток ленты на настоящих PostgreSQL и Redis, без HTTP: use case'ы core публикуют события, воркер
+ * Весь поток ленты на настоящих PostgreSQL, Redis и RabbitMQ, без HTTP: use case'ы core публикуют события, воркер
  * (ProcessNextFeedEvent) обновляет кэши, GetFeed читает. Показывает итоговую согласованность: пока воркер
  * не отработал, готовая лента не меняется. PostgreSQL здесь одна транзакция с откатом (она же «реплика»).
  */
 final class FeedFlowTest extends TestCase
 {
-    use UsesIsolatedRedis;
+    use UsesIsolatedRedis, UsesRabbitMq {
+        UsesIsolatedRedis::tearDown insteadof UsesRabbitMq;
+    }
 
     private const int READER = 1;
     private const int AUTHOR = 2;
 
     private PdoFeedStorage $storage;
     private RedisFeedEventChannel $channel;
+    private RabbitMqPostNotificationChannel $notifications;
     private RedisFeedCache $feedCache;
     private RedisPostCache $postCache;
     private GetFeedHandler $getFeed;
@@ -56,6 +60,7 @@ final class FeedFlowTest extends TestCase
         $this->channel = new RedisFeedEventChannel($this->connection(), $this->keyspace());
         $this->feedCache = new RedisFeedCache($this->connection(), $this->keyspace(), 3600);
         $this->postCache = new RedisPostCache($this->connection(), $this->keyspace(), 3600);
+        $this->notifications = $this->notificationChannel();
         $this->getFeed = new GetFeedHandler($this->feedCache, $this->storage->feedSource(), $this->postCache, $this->storage->posts());
         $this->worker = new ProcessNextFeedEventHandler(
             $this->channel->consumer(),
@@ -65,6 +70,7 @@ final class FeedFlowTest extends TestCase
                 $this->storage->feedSource(),
                 $this->feedCache,
                 $this->postCache,
+                $this->notifications->notifier(),
             ),
         );
     }
@@ -73,6 +79,30 @@ final class FeedFlowTest extends TestCase
     {
         $this->storage->rollBack();
         $this->cleanUpRedis();
+        $this->closeNotificationChannels();
+    }
+
+    public function testAConnectedFollowerIsToldAboutANewPostAfterTheWorkerRuns(): void
+    {
+        $this->befriend(self::READER, self::AUTHOR);
+        $this->processEvents();
+        $this->notifications->subscribe(FeedFixture::userId(self::READER));
+        $this->notifications->subscribe(FeedFixture::userId(self::AUTHOR));
+
+        $post = $this->post(self::AUTHOR, 'Свежий пост');
+        self::assertSame([], $this->notifications->takeDelivered(), 'The worker has not run yet.');
+
+        $this->processEvents();
+
+        self::assertEquals(
+            [new DeliveredPostNotification(
+                FeedFixture::userId(self::READER)->value,
+                $post->value,
+                FeedFixture::userId(self::AUTHOR)->value,
+                'Свежий пост',
+            )],
+            $this->notifications->takeDelivered(),
+        );
     }
 
     public function testFirstReadBuildsTheFeedFromTheDatabaseWithoutTheWorker(): void

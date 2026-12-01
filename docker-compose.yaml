@@ -31,6 +31,12 @@ x-php-app: &php-app
     REDIS_HOST: redis
     REDIS_PORT: "6379"
     REDIS_PASSWORD: ${REDIS_PASSWORD}
+    # Доставка новых постов WebSocket-серверам (ДЗ «Онлайн-обновление ленты»). К RabbitMQ подключаются только
+    # долгоживущие процессы, php-fpm нет. Exchange у каждого приложения свой (RABBITMQ_EXCHANGE).
+    RABBITMQ_HOST: rabbitmq
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USER: ${RABBITMQ_USER}
+    RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
   depends_on:
     postgres:
       condition: service_healthy
@@ -293,6 +299,31 @@ services:
     networks:
       - backend
 
+  # --- RabbitMQ: доставка новых постов WebSocket-серверам (ДЗ «Онлайн-обновление ленты») ---
+  # Только доставка онлайн-уведомлений: очередь формирования ленты остаётся на Redis Streams. Сообщения не сохраняются
+  # на диск, после перезапуска всё объявляется заново. Веб-интерфейс: http://localhost:15672.
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    # Постоянное имя узла: от него зависит каталог данных брокера.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          cpus: "${RABBITMQ_CPUS:-1}"
+          memory: ${RABBITMQ_MEMORY:-512M}
+    networks:
+      - backend
+
   # --- Мониторинг (профиль monitoring: make monitoring-up) ---
   # Не входит в обычный запуск и в замеры. Если замер сделан с мониторингом, это указывается в отчёте.
   postgres-exporter-primary: &postgres-exporter
@@ -414,6 +445,7 @@ services:
     environment:
       <<: *php-env
       REDIS_KEY_PREFIX: native
+      RABBITMQ_EXCHANGE: native.feed.posted
 
   # Воркер ленты (ДЗ «Лента постов»): тот же образ и код, другой процесс. Читает события из Redis Streams и раскладывает
   # их по лентам. Не HTTP-сервис и не отдельное приложение. При любой ошибке инфраструктуры воркер завершается с кодом 1
@@ -423,10 +455,21 @@ services:
     working_dir: /app/apps/native
     command: ["php", "bin/feed-worker.php"]
     init: true
+    # Воркер не ждёт готовности RabbitMQ: без брокера ленты обновляются, теряются только онлайн-уведомления.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      haproxy:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     restart: unless-stopped
     environment:
       <<: *php-env
       REDIS_KEY_PREFIX: native
+      RABBITMQ_EXCHANGE: native.feed.posted
     # Воркер не считает argon2id, поэтому ему хватает меньше памяти, чем php-fpm; лимиты одинаковы у обоих воркеров приложений.
     deploy:
       resources:
@@ -458,6 +501,7 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${SYMFONY_APP_SECRET}
       REDIS_KEY_PREFIX: symfony
+      RABBITMQ_EXCHANGE: symfony.feed.posted
 
   # Воркер ленты Symfony: та же роль, что у worker-native. Команда запускается от www-data: от root консоль оставила бы
   # в APP_VAR_DIR файлы, которые php-fpm потом не сможет перезаписать. init: true нужен, чтобы PHP как PID 1 получал SIGTERM.
@@ -467,6 +511,16 @@ services:
     command: ["php", "bin/console", "feed:work"]
     user: www-data
     init: true
+    # Воркер не ждёт готовности RabbitMQ: без брокера ленты обновляются, теряются только онлайн-уведомления.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      haproxy:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     restart: unless-stopped
     environment:
       <<: *php-env
@@ -474,6 +528,7 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${SYMFONY_APP_SECRET}
       REDIS_KEY_PREFIX: symfony
+      RABBITMQ_EXCHANGE: symfony.feed.posted
     deploy:
       resources:
         limits:
