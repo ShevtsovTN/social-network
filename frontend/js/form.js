@@ -56,6 +56,15 @@ export function describeFailure(error) {
     return { text: `Ошибка ${error.status}.`, detail };
 }
 
+/** Ошибка действия от имени вошедшего пользователя: здесь 401 означает негодный токен, а не пароль. */
+export function describeSessionFailure(error) {
+    if (error instanceof ApiError && error.status === 401) {
+        return { text: 'Сессия недействительна: выйдите и войдите заново.', detail: error.message };
+    }
+
+    return describeFailure(error);
+}
+
 function errorContent({ text, detail }) {
     return [text, detail === '' ? null : el('span', { class: 'detail' }, `Ответ сервера: ${detail}`)];
 }
