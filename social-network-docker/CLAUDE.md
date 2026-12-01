@@ -14,6 +14,9 @@
   список id `get-ids.csv` (генерируется `make bench-get-ids`, в git не хранится), для ленты постов `feed.sh`/`feed.js`/`post.js`
   (`make bench-feed`; фаза nocache блокирует Redis сменой пароля, а не остановкой: остановленный контейнер даёт секунду на DNS),
   `fanout-latency.sh` (`make bench-fanout`) и `explain-feed.sql` (`make explain-feed`),
+  для онлайн-обновления ленты `realtime.sh`/`realtime.js` (`make bench-realtime`: соединения, доставка и «эффект Леди
+  Гаги»; скрипт пересоздаёт процессы только с `PHP_BUILD_TARGET=bench`, свои подписки и посты удаляет, Redis сбрасывает;
+  `realtime-data.json` с токенами не в git; отчёт `docs/homework-realtime/`),
   образ для графиков `plot/` (matplotlib). Для диалогов (ДЗ «Шардинг диалогов»): `dialog.js` (k6: поток отправок и чтений
   с перекосом на горячий диалог и «Леди Гагу»), `dialog-users.sh` (`make bench-dialog-users`, `dialog-users.csv` не в git),
   `dialog-reshard.sh` (`make bench-dialog-reshard`: решардинг под нагрузкой, разбор в `dialog-report.py`), `dialog-skew.sh`
