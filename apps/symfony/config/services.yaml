@@ -205,6 +205,33 @@ services:
   SocialNetwork\Core\Application\Port\PostNotifier:
     alias: SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostNotifier
 
+  # WebSocket-сервер (команда websocket:serve): тот же код приложения отдельным процессом. К PostgreSQL и Redis не
+  # обращается: токен проверяется по подписи, уведомления приходят из RabbitMQ. Не больше 5 соединений на читателя
+  # и 900 на процесс: цикл событий на stream_select роняет процесс примерно на 1019-м.
+  websocket.logger:
+    class: SocialNetwork\SymfonyApp\Infrastructure\StderrLogger
+    arguments: ['[symfony]']
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostSubscriber:
+    arguments:
+      $logger: '@websocket.logger'
+      $operationTimeoutSeconds: 2.0
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostSubscriptions:
+    alias: SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostSubscriber
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\ReaderConnections:
+    arguments:
+      $connectionsPerReader: 5
+      $connectionsTotal: 900
+  Amp\Http\Server\DefaultErrorHandler: ~
+  # Путь канала из AsyncAPI-спецификации OTUS; поле author_user_id в сообщении оставлено в snake_case, как в ней.
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedAcceptor:
+    arguments:
+      $errorHandler: '@Amp\Http\Server\DefaultErrorHandler'
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedServer:
+    arguments:
+      $acceptor: '@SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedAcceptor'
+      $logger: '@websocket.logger'
+      $address: '0.0.0.0:8090'
+
   SocialNetwork\SymfonyApp\Infrastructure\Security\Argon2PasswordHasher: ~
   SocialNetwork\Core\Application\Port\PasswordHasher:
     alias: SocialNetwork\SymfonyApp\Infrastructure\Security\Argon2PasswordHasher
@@ -330,3 +357,4 @@ services:
   SocialNetwork\SymfonyApp\Presentation\Http\Error\ApiExceptionListener: ~
   SocialNetwork\SymfonyApp\Presentation\Http\Routing\StrictRoutingListener: ~
   SocialNetwork\SymfonyApp\Presentation\Console\FeedWorkerCommand: ~
+  SocialNetwork\SymfonyApp\Presentation\Console\WebSocketServerCommand: ~

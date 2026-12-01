@@ -15,7 +15,8 @@ use Thesis\Amqp\Config;
  */
 final readonly class RabbitMqSettings
 {
-    private const float CONNECTION_TIMEOUT_SECONDS = 1.0;
+    /** Только установка TCP-соединения. Меньше таймаута освобождения в RabbitMqConnection, см. там. */
+    private const float CONNECTION_TIMEOUT_SECONDS = 0.5;
 
     public function __construct(
         private string $host,

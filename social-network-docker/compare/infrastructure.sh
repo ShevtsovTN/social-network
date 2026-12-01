@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сверка Infrastructure ленты постов, диалогов и уведомлений о новых постах в apps/native и apps/symfony (make compare-infrastructure).
+# Сверка Infrastructure ленты постов, диалогов и уведомлений о новых постах и WebSocket-сервера в apps/native и apps/symfony (make compare-infrastructure).
 #
 # Приложения не зависят друг от друга, поэтому эти классы существуют в двух копиях. По правилам проекта реализации
 # эквивалентны по подходу (одни и те же запросы, Lua-скрипты, TTL, таймауты), иначе нагрузочное сравнение сравнивает
@@ -49,6 +49,22 @@ files=(
     tests/Integration/UsesRabbitMq.php
     tests/Integration/RabbitMqPostNotifierTest.php
     tests/Integration/RabbitMqPostNotifierBehaviourTest.php
+    src/Infrastructure/RabbitMq/RabbitMqConnection.php
+    src/Infrastructure/RabbitMq/RabbitMqPostSubscriber.php
+    src/Infrastructure/StderrLogger.php
+    src/Presentation/WebSocket/PostSubscriptions.php
+    src/Presentation/WebSocket/ReaderSlot.php
+    src/Presentation/WebSocket/JoinRejection.php
+    src/Presentation/WebSocket/ReaderConnections.php
+    src/Presentation/WebSocket/HandshakeToken.php
+    src/Presentation/WebSocket/PostFeedAcceptor.php
+    src/Presentation/WebSocket/PostFeedClientHandler.php
+    src/Presentation/WebSocket/PostFeedServer.php
+    tests/Unit/FakePostSubscriptions.php
+    tests/Unit/ReaderConnectionsTest.php
+    tests/Unit/PostFeedAcceptorTest.php
+    tests/Unit/HandshakeTokenTest.php
+    tests/Integration/RabbitMqPostSubscriberTest.php
 )
 
 normalize() {

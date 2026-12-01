@@ -477,6 +477,31 @@ services:
           cpus: "1"
           memory: 256M
 
+  # WebSocket-сервер (ДЗ «Онлайн-обновление ленты»): тот же образ и код, другой процесс. Держит соединения канала
+  # /post/feed/posted за nginx-native и получает новые посты из RabbitMQ; к PostgreSQL и Redis не обращается.
+  # Число процессов задаёт WS_REPLICAS, одинаково для обоих приложений; лимиты у них тоже одинаковые.
+  ws-native:
+    <<: *php-app
+    working_dir: /app/apps/native
+    # Лимит памяти PHP выше 128 МБ из php.ini (900 соединений занимают около 100 МБ, нужен запас на всплеск отправок);
+    # одинаков у обоих серверов.
+    command: ["php", "-d", "memory_limit=192M", "bin/websocket-server.php"]
+    init: true
+    restart: unless-stopped
+    # Сервер стартует и без RabbitMQ: отвечает 503, пока связи нет.
+    depends_on:
+      rabbitmq:
+        condition: service_started
+    environment:
+      <<: *php-env
+      RABBITMQ_EXCHANGE: native.feed.posted
+    deploy:
+      replicas: ${WS_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "${WS_CPUS:-1}"
+          memory: ${WS_MEMORY:-256M}
+
   nginx-native:
     image: social-network-nginx-native
     build:
@@ -534,6 +559,30 @@ services:
         limits:
           cpus: "1"
           memory: 256M
+
+  # WebSocket-сервер Symfony: та же роль, что у ws-native, за nginx-symfony. Команда запускается от www-data.
+  ws-symfony:
+    <<: *php-app
+    working_dir: /app/apps/symfony
+    command: ["php", "-d", "memory_limit=192M", "bin/console", "websocket:serve"]
+    user: www-data
+    init: true
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_started
+    environment:
+      <<: *php-env
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_SECRET: ${SYMFONY_APP_SECRET}
+      RABBITMQ_EXCHANGE: symfony.feed.posted
+    deploy:
+      replicas: ${WS_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "${WS_CPUS:-1}"
+          memory: ${WS_MEMORY:-256M}
 
   nginx-symfony:
     image: social-network-nginx-symfony

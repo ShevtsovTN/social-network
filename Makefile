@@ -1,7 +1,7 @@
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help init up down debug-on debug-off build logs ps install test-core test-native test-symfony console bench-up bench-down bench-get compare reset-db seed monitoring-up monitoring-down repl-rebuild repl-failover repl-status repl-sync repl-async bench-write bench-search-queries bench-search bench-get-ids bench-read explain-feed bench-plot redis-cli redis-flush worker-restart worker-logs compare-infrastructure dialogs-psql dialogs-status dialogs-migrate seed-posts-file seed-feed reset-feed bench-feed-readers bench-feed bench-fanout seed-dialogs dialogs-rebuild dialogs-skew bench-dialog-users bench-dialog-reshard bench-dialog-scale bench-dialog-plot
+.PHONY: help init up down debug-on debug-off build logs ps install test-core test-native test-symfony console bench-up bench-down bench-get compare reset-db seed monitoring-up monitoring-down repl-rebuild repl-failover repl-status repl-sync repl-async bench-write bench-search-queries bench-search bench-get-ids bench-read explain-feed bench-plot redis-cli redis-flush worker-restart worker-logs ws-restart ws-logs compare-infrastructure dialogs-psql dialogs-status dialogs-migrate seed-posts-file seed-feed reset-feed bench-feed-readers bench-feed bench-fanout seed-dialogs dialogs-rebuild dialogs-skew bench-dialog-users bench-dialog-reshard bench-dialog-scale bench-dialog-plot
 
 help: ## Список команд
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -135,6 +135,12 @@ worker-restart: ## Перезапустить воркеры ленты (пос�
 
 worker-logs: ## Логи воркеров ленты
 	$(COMPOSE) logs -f --tail=100 worker-native worker-symfony
+
+ws-restart: ## Перезапустить WebSocket-серверы (после правок кода в dev); число процессов: WS_REPLICAS в .env
+	$(COMPOSE) restart ws-native ws-symfony
+
+ws-logs: ## Логи WebSocket-серверов
+	$(COMPOSE) logs -f --tail=100 ws-native ws-symfony
 
 dialogs-psql: ## Консоль psql на координаторе кластера диалогов (Citus)
 	$(COMPOSE) exec dialogs-coordinator sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'

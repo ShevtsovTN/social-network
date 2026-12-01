@@ -39,6 +39,11 @@
   конфига и тома) доставляет новые посты WebSocket-серверам. Учётная запись и лимиты в `.env` (`RABBITMQ_*`), веб-интерфейс
   :15672. Exchange приложения задаёт `RABBITMQ_EXCHANGE`. php-fpm к нему не подключается; воркеры ленты зависят только
   от запуска контейнера (`service_started`), чтобы без брокера ленты обновлялись.
+- WebSocket-серверы `ws-native` и `ws-symfony` (тот же образ и код): `memory_limit=192M`, лимиты `WS_CPUS`/`WS_MEMORY`,
+  число процессов `WS_REPLICAS` (одинаково у обоих), `init: true`; в PHP-образе для них `pcntl`. `make ws-restart`,
+  `make ws-logs`. В `nginx/native.conf` и `symfony.conf` путь `/post/feed/posted`: `map` берёт id из токена, upstream
+  `hash` (не `consistent`) с `resolve`, `proxy_connect_timeout 2s`. После смены адреса контейнера nginx до ~5 с отвечает
+  502/504. В `nginx.conf` `worker_connections 8192` и `worker_rlimit_nofile 16384` (общие с REST).
 - `monitoring/`: `prometheus.yml` и провижининг Grafana (datasource, дашборды в `grafana/dashboards/`). Сервисы
   (Prometheus, postgres_exporter ×3, redis_exporter, cAdvisor, Grafana) в compose-профиле `monitoring`: `make monitoring-up`; в замеры и
   в обычный `make up` не входят. postgres_exporter ходит под ролью `exporter` (`pg_monitor`, `010_monitoring.sh`), redis_exporter

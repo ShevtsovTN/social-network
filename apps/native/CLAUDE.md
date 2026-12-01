@@ -31,6 +31,15 @@ Presentation и Infrastructure поверх `core`. Бизнес-логики з
   Освобождение мёртвого клиента `thesis/amqp` идёт с таймаутом и `gc_collect_cycles()`: иначе его деструктор роняет процесс.
   Интеграционные тесты идут на реальном RabbitMQ (`make test-*` поднимает его сам). Копии в двух приложениях сверяет
   `make compare-infrastructure`.
+- WebSocket-сервер (ДЗ «Онлайн-обновление ленты», контракт `docs/asyncapi.json`), запуск `bin/websocket-server.php`, отдельный процесс
+  на `0.0.0.0:8090` за nginx. `src/Presentation/WebSocket/`: `PostFeedServer` (amphp, остановка по SIGTERM, SIGQUIT, SIGINT
+  с кодом 1001), `PostFeedAcceptor` (путь, токен через use case `Authenticate`, отказы 401, 429, 503), `HandshakeToken`,
+  `ReaderConnections` (лимиты 5 на читателя и 900 на процесс, подписка с первым соединением и отписка после последнего,
+  не больше 32 незавершённых отправок на соединение), `PostFeedClientHandler`, порт `PostSubscriptions`.
+  `src/Infrastructure/RabbitMq/RabbitMqPostSubscriber` реализует его (своя очередь, привязка на читателя, проверка связи раз
+  в секунду, при потере соединения закрываются с кодом 1012), `RabbitMqConnection` собирает обходы `thesis/amqp` для
+  отправителя и подписчика, `Infrastructure/StderrLogger` пишет лог без контекста (в нём бывают объекты запросов).
+  Копии в двух приложениях сверяет `make compare-infrastructure`.
 
 ## Правила
 - Никаких фреймворков и микрофреймворков. Мелкие библиотеки только по согласованию.
