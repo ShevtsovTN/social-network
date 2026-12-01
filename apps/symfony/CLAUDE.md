@@ -27,6 +27,25 @@ Presentation и Infrastructure поверх `core`. Бизнес-логики з
   `Error/` (`ApiExceptionListener`), `Auth/` (`RequestAuthenticator`: токен из `Authorization: Bearer` в use case `Authenticate`;
   разбор заголовка — `Request/BearerToken`). Контроллеры друзей, постов и ленты тонкие, как остальные: аутентификация, разбор запроса,
   вызов use case, ответ; `offset` и `limit` ленты передаются в `core` строками как пришли.
+- `src/Infrastructure/RabbitMq/` (ДЗ «Онлайн-обновление ленты»): `RabbitMqSettings` (подключение, `heartbeat=0`),
+  `PostExchange` (direct exchange приложения, объявляется одинаково отправителем и подписчиком), `PostNotificationSerializer`
+  (тело — сообщение из `docs/asyncapi.json`), `RabbitMqPostNotifier` (порт `PostNotifier`: только в воркере ленты, операция
+  ограничена 2 с, при сбое открытого соединения сразу одно новое, затем 10 с без попыток; исключений не бросает).
+  Освобождение мёртвого клиента `thesis/amqp` идёт с таймаутом и `gc_collect_cycles()`: иначе его деструктор роняет процесс.
+  Интеграционные тесты идут на реальном RabbitMQ (`make test-*` поднимает его сам). Копии в двух приложениях сверяет
+  `make compare-infrastructure`.
+- WebSocket-сервер (ДЗ «Онлайн-обновление ленты», контракт `docs/asyncapi.json`), запуск `src/Presentation/Console/WebSocketServerCommand` (команда `websocket:serve`), отдельный процесс
+  на `0.0.0.0:8090` за nginx. `src/Presentation/WebSocket/`: `PostFeedServer` (amphp, остановка по SIGTERM, SIGQUIT, SIGINT
+  с кодом 1001), `PostFeedAcceptor` (путь, токен через use case `Authenticate`, отказы 401, 429, 503), `HandshakeToken`,
+  `ReaderConnections` (лимиты 5 на читателя и 900 на процесс, подписка с первым соединением и отписка после последнего,
+  не больше 32 незавершённых отправок на соединение), `PostFeedClientHandler`, порт `PostSubscriptions`.
+  `src/Infrastructure/RabbitMq/RabbitMqPostSubscriber` реализует его (своя очередь, привязка на читателя, проверка связи раз
+  в секунду, при потере соединения закрываются с кодом 1012), `RabbitMqConnection` собирает обходы `thesis/amqp` для
+  отправителя и подписчика, `Infrastructure/StderrLogger` пишет лог без контекста (в нём бывают объекты запросов).
+  Копии в двух приложениях сверяет `make compare-infrastructure`.
+- Раздача поста порциями: `RedisFeedEventPublisher` реализует и `FeedFanOutQueue` (`enqueue` пробрасывает ошибку Redis);
+  воркер получает отдельный его экземпляр на своём соединении. `PdoFriendshipRepository::followersAmong` — один запрос
+  с параметром-массивом по первичному ключу. Число воркеров задаёт `FEED_WORKERS`.
 
 ## Правила
 - Минимальный набор компонентов: http-kernel, routing, dependency-injection

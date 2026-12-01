@@ -51,9 +51,33 @@ final readonly class PdoFriendshipRepository implements FriendshipRepository
         $statement->bindValue('limit', $limit, PDO::PARAM_INT);
         $statement->execute();
 
-        return array_map(
-            static fn (array $row): UserId => UserId::fromString($row['user_id']),
-            $statement->fetchAll(),
+        return array_map(self::userIdFromRow(...), $statement->fetchAll());
+    }
+
+    public function followersAmong(UserId $authorId, array $users): array
+    {
+        if ($users === []) {
+            return [];
+        }
+
+        // Один параметр-массив вместо списка плейсхолдеров переменной длины: SQL остаётся статическим.
+        // В литерал попадают только значения UserId, а это проверенные UUID.
+        $statement = $this->connection->prepare(
+            'SELECT user_id FROM friendships WHERE friend_id = :author_id AND user_id = ANY(CAST(:user_ids AS uuid[]))',
         );
+        $statement->execute([
+            'author_id' => $authorId->value,
+            'user_ids' => '{' . implode(',', array_map(static fn (UserId $user): string => $user->value, $users)) . '}',
+        ]);
+
+        return array_map(self::userIdFromRow(...), $statement->fetchAll());
+    }
+
+    /**
+     * @param array{user_id: string} $row
+     */
+    private static function userIdFromRow(array $row): UserId
+    {
+        return UserId::fromString($row['user_id']);
     }
 }

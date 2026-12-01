@@ -163,6 +163,13 @@ services:
       $keyspace: '@redis.keyspace'
       $ttlSeconds: 3600
 
+  # Продолжение раздачи поста воркер ставит в тот же стрим через своё соединение.
+  feed_fan_out_queue.worker:
+    class: SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventPublisher
+    arguments:
+      $connection: '@redis.connection.worker'
+      $keyspace: '@redis.keyspace'
+
   post_cache.worker:
     class: SocialNetwork\SymfonyApp\Infrastructure\Redis\RedisPostCache
     arguments:
@@ -185,6 +192,52 @@ services:
       $keyspace: '@redis.keyspace'
   SocialNetwork\Core\Application\Port\FeedEventPublisher:
     alias: SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventPublisher
+
+  # Новые посты воркер отправляет в RabbitMQ (ДЗ «Онлайн-обновление ленты»): операция ограничена 2 с, после неудачи
+  # 10 с попытки не делаются, чтобы недоступный брокер не тормозил обновление лент. HTTP-запросы эти сервисы не создают.
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqSettings:
+    arguments:
+      $host: '%env(RABBITMQ_HOST)%'
+      $port: '%env(int:RABBITMQ_PORT)%'
+      $user: '%env(RABBITMQ_USER)%'
+      $password: '%env(RABBITMQ_PASSWORD)%'
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\PostExchange:
+    arguments:
+      $name: '%env(RABBITMQ_EXCHANGE)%'
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\PostNotificationSerializer: ~
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostNotifier:
+    arguments:
+      $operationTimeoutSeconds: 2.0
+      $retryDelaySeconds: 10.0
+  SocialNetwork\Core\Application\Port\PostNotifier:
+    alias: SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostNotifier
+
+  # WebSocket-сервер (команда websocket:serve): тот же код приложения отдельным процессом. К PostgreSQL и Redis не
+  # обращается: токен проверяется по подписи, уведомления приходят из RabbitMQ. Не больше 5 соединений на читателя
+  # и 900 на процесс: цикл событий на stream_select роняет процесс примерно на 1019-м.
+  websocket.logger:
+    class: SocialNetwork\SymfonyApp\Infrastructure\StderrLogger
+    arguments: ['[symfony]']
+  SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostSubscriber:
+    arguments:
+      $logger: '@websocket.logger'
+      $operationTimeoutSeconds: 2.0
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostSubscriptions:
+    alias: SocialNetwork\SymfonyApp\Infrastructure\RabbitMq\RabbitMqPostSubscriber
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\ReaderConnections:
+    arguments:
+      $connectionsPerReader: 5
+      $connectionsTotal: 900
+  Amp\Http\Server\DefaultErrorHandler: ~
+  # Путь канала из AsyncAPI-спецификации OTUS; поле author_user_id в сообщении оставлено в snake_case, как в ней.
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedAcceptor:
+    arguments:
+      $errorHandler: '@Amp\Http\Server\DefaultErrorHandler'
+  SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedServer:
+    arguments:
+      $acceptor: '@SocialNetwork\SymfonyApp\Presentation\WebSocket\PostFeedAcceptor'
+      $logger: '@websocket.logger'
+      $address: '0.0.0.0:8090'
 
   SocialNetwork\SymfonyApp\Infrastructure\Security\Argon2PasswordHasher: ~
   SocialNetwork\Core\Application\Port\PasswordHasher:
@@ -287,6 +340,7 @@ services:
       $feedSource: '@feed_source.primary'
       $feedCache: '@feed_cache.worker'
       $postCache: '@post_cache.worker'
+      $fanOutQueue: '@feed_fan_out_queue.worker'
   SocialNetwork\Core\Application\ApplyFeedEvent\ApplyFeedEvent:
     alias: SocialNetwork\Core\Application\ApplyFeedEvent\ApplyFeedEventHandler
   SocialNetwork\Core\Application\ProcessNextFeedEvent\ProcessNextFeedEventHandler: ~
@@ -311,3 +365,4 @@ services:
   SocialNetwork\SymfonyApp\Presentation\Http\Error\ApiExceptionListener: ~
   SocialNetwork\SymfonyApp\Presentation\Http\Routing\StrictRoutingListener: ~
   SocialNetwork\SymfonyApp\Presentation\Console\FeedWorkerCommand: ~
+  SocialNetwork\SymfonyApp\Presentation\Console\WebSocketServerCommand: ~

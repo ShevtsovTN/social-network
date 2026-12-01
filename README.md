@@ -15,10 +15,10 @@
 packages/core/           бизнес-логика: Domain + Application (порты-интерфейсы)
 apps/native/             чистый PHP: Infrastructure + Presentation
 apps/symfony/            Symfony: Infrastructure + Presentation
-frontend/                статический UI: регистрация, вход, анкета
+frontend/                статический UI: регистрация, вход, анкета, поиск, лента, диалог
 db/migrations/           общая SQL-схема
-social-network-docker/   Dockerfile'ы и конфиги php-fpm, nginx, postgres
-docs/                    openapi.json, Postman-коллекция, отчёты по ДЗ (индексы, репликация)
+social-network-docker/   Dockerfile'ы и конфиги php-fpm, nginx, postgres, замеры
+docs/                    openapi.json и asyncapi.json, Postman-коллекция, отчёты по ДЗ
 ```
 
 ## Локальный запуск
@@ -28,7 +28,7 @@ docs/                    openapi.json, Postman-коллекция, отчёты 
 **Требования**
 
 - Docker с Compose v2 (`docker compose version`) и make.
-- Свободные порты 8080, 8081, 8082, 5432 (primary), 5433 и 5434 (реплики), 8404 (статистика HAProxy), 6379 (Redis), 5440 (координатор Citus) (меняются в `.env`, см. ниже).
+- Свободные порты 8080, 8081, 8082, 5432 (primary), 5433 и 5434 (реплики), 8404 (статистика HAProxy), 6379 (Redis), 5440 (координатор Citus), 15672 (веб-интерфейс RabbitMQ) (меняются в `.env`, см. ниже).
   Для мониторинга ещё 3000 (Grafana) и 9090 (Prometheus).
 
 **Первый запуск** (порядок важен: зависимости ставятся до старта приложений, потому что код монтируется в контейнеры вместе с `vendor`)
@@ -39,7 +39,8 @@ make install   # composer install для core и обоих приложений
 make up        # соберёт образы и поднимет стек в режиме разработки
 ```
 
-`make init` не перезаписывает существующий `.env`. Значения по умолчанию (`change_me`) подходят для локальной работы;
+`make init` не перезаписывает существующий `.env`: если он создан до появления RabbitMQ, перенесите в него
+переменные `RABBITMQ_*` из `.env.example`. Значения по умолчанию (`change_me`) подходят для локальной работы;
 для чего-то большего поменяйте `POSTGRES_PASSWORD`, `AUTH_TOKEN_SECRET` и `SYMFONY_APP_SECRET`. `AUTH_TOKEN_SECRET` не может быть пустым:
 приложения откажутся выдавать токены.
 
@@ -264,11 +265,50 @@ make repl-rebuild                              # кластер PostgreSQL с н
 7. Посмотреть, что лежит в Redis: `make redis-cli c="KEYS '*'"` (на учебных объёмах), `make redis-cli c="INFO memory"`.
    Сбросить кэш (холодный старт, например перед замером): `make redis-flush`.
 
+## Онлайн-обновление ленты (ДЗ «Онлайн-обновление ленты», ветка `homework-realtime`)
+
+Подписчик получает новый пост друга по WebSocket сразу после публикации: канал `/post/feed/posted` по контракту
+[`docs/asyncapi.json`](docs/asyncapi.json), `ws://localhost:8081/post/feed/posted` (native) и порт `8082` (Symfony).
+Отчёт с решениями, замерами и ограничениями: [`docs/homework-realtime/README.md`](docs/homework-realtime/README.md).
+
+Путь события: `POST /post/create` → PostgreSQL → очередь в Redis Streams → воркер ленты (обновляет кэш лент порциями
+по 500 подписчиков) → RabbitMQ (routing key — id подписчика) → WebSocket-сервер → клиент. Отдельных действий для запуска
+не нужно: `make up` и `make bench-up` поднимают RabbitMQ, воркеры и WebSocket-серверы.
+
+**Проверка из браузера.** Откройте <http://localhost:8080> в двух вкладках. В первой зарегистрируйте автора, во второй —
+читателя, войдите обоими (сессия у каждой вкладки своя). У читателя откройте анкету автора по его id, нажмите
+«Добавить в друзья» и перейдите на вкладку «Лента». Опубликованный автором пост появится у читателя без обновления страницы.
+
+**Проверка из консоли** (токен читателя из `POST /login`, дружба через `PUT /friend/set/<id автора>`):
+
+```
+curl -i -N --max-time 30 http://localhost:8081/post/feed/posted \
+  -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
+  -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H 'Authorization: Bearer <token>'
+```
+
+Ожидаемый ответ — `101 Switching Protocols`; пока команда ждёт, опубликуйте пост автором, и в выводе появится
+`{"postId": ..., "postText": ..., "author_user_id": ...}` (вместе со служебными байтами протокола). `curl` не отвечает на
+ping сервера, поэтому для долгого соединения используйте браузер или WebSocket-клиент.
+
+```
+make ws-logs                       # логи WebSocket-серверов
+make worker-logs                   # логи воркеров ленты
+make ws-restart worker-restart     # после правок кода в dev
+make bench-realtime                # нагрузка k6 (после make bench-up, make seed и make seed-feed)
+```
+
+- Число процессов задаётся в `.env`: `WS_REPLICAS` (WebSocket-серверы) и `FEED_WORKERS` (воркеры), одинаково у обоих
+  приложений. Один WebSocket-сервер держит до 900 соединений, на пользователя — не больше 5.
+- Веб-интерфейс RabbitMQ: <http://localhost:15672> (`RABBITMQ_USER` и `RABBITMQ_PASSWORD` из `.env`).
+- Если `.env` создан раньше, добавьте в него из `.env.example` переменные `RABBITMQ_*` (остальные новые имеют значения по
+  умолчанию), затем `make install && make up`: в PHP-образе появилось расширение `pcntl`.
+
 ## Тесты
 
 ```
 make test-core     # unit-тесты core
-make test-native   # интеграционные тесты native (нужен запущенный postgres: make up)
+make test-native   # интеграционные тесты native (нужен запущенный стек: make up; RabbitMQ поднимается сам)
 make test-symfony  # интеграционные тесты symfony
 ```
 
@@ -322,13 +362,13 @@ docker run --rm --network host -v "$PWD":/etc/newman:ro postman/newman \
 
 ## Frontend
 
-Открыть после `make up`: http://localhost:8080. Пять разделов: регистрация, вход, анкета по id, поиск анкет по началу имени и фамилии,
-диалог.
+Открыть после `make up`: http://localhost:8080. Шесть разделов: регистрация, вход, анкета по id, поиск анкет по началу имени и фамилии,
+лента, диалог.
 Переключатель **Backend** в шапке направляет запросы в native или в Symfony, так что оба приложения
 проверяются одним интерфейсом. После регистрации интерфейс показывает id: вход выполняется по id, а не по логину.
 
 Без сборки и зависимостей: статика из `frontend/` монтируется в `nginx-frontend`, который заодно проксирует
-`/api/native/` и `/api/symfony/` в приложения. Запросы идут на один origin, CORS не нужен.
+`/api/native/` и `/api/symfony/` в приложения, в том числе WebSocket. Запросы идут на один origin, CORS не нужен.
 `nginx-frontend` описан только в `docker-compose.override.yaml`: `make bench-up` его не запускает
 и удаляет, если он остался от dev-стека (`--remove-orphans`), чтобы он не влиял на замеры.
 
@@ -345,6 +385,9 @@ docker run --rm --network host -v "$PWD":/etc/newman:ro postman/newman \
    сообщение появляется внизу. Если сообщений больше 50, прокрутка вверх подгружает более ранние без скачка позиции, до надписи
    «Начало переписки». Пустое сообщение: ошибка у поля; незнакомый UUID: пустой диалог, при отправке «Пользователь не найден»;
    свой id: ошибка о диалоге с самим собой. Сообщения собеседника появляются только после «Обновить».
+8. Лента (нужен вход): добавьте автора в друзья из его анкеты. Новые посты автора появляются сами с отметкой «новое»;
+   строка состояния показывает соединение. Остановите `docker compose stop ws-native` и запустите снова: экран
+   переподключится и дочитает пропущенное. Свой пост из формы в свою ленту не попадает; пустой пост: ошибка у поля.
 
 ## Режимы
 

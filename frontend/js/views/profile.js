@@ -1,19 +1,53 @@
 import { el } from '../dom.js';
 import { getSession } from '../session.js';
-import { GENDER_LABELS, describeFailure } from '../form.js';
+import { GENDER_LABELS, describeFailure, describeSessionFailure } from '../form.js';
 
-/** Написать можно кому угодно, кроме себя; без входа экран диалога сам предложит войти. */
-function writeAction(user) {
-    if (getSession()?.userId.toLowerCase() === user.id) {
+/**
+ * Действия с чужой анкетой. Написать можно и без входа (экран диалога сам предложит войти), друзья — только вошедшему.
+ * Список друзей контракт не отдаёт, поэтому доступны обе кнопки: повторное добавление и удаление безвредны.
+ */
+function userActions(api, user) {
+    const session = getSession();
+
+    if (session?.userId.toLowerCase() === user.id) {
         return null;
     }
 
-    return el('div', { class: 'actions' },
-        el('a', { class: 'button', href: `#/dialog/${encodeURIComponent(user.id)}` }, 'Написать'),
+    const status = el('p', { class: 'muted', role: 'status', hidden: true });
+
+    function friendButton(label, done, action) {
+        const button = el('button', { type: 'button', class: 'secondary' }, label);
+
+        button.addEventListener('click', async () => {
+            button.disabled = true;
+            status.hidden = true;
+
+            try {
+                await action(session.token, user.id);
+                status.textContent = done;
+            } catch (error) {
+                const { text, detail } = describeSessionFailure(error);
+                status.textContent = detail === '' ? text : `${text} Ответ сервера: ${detail}`;
+            } finally {
+                status.hidden = false;
+                button.disabled = false;
+            }
+        });
+
+        return button;
+    }
+
+    return el('div', {},
+        el('div', { class: 'actions' },
+            el('a', { class: 'button', href: `#/dialog/${encodeURIComponent(user.id)}` }, 'Написать'),
+            session === null ? null : friendButton('Добавить в друзья', 'Добавлен в друзья: посты появятся в вашей ленте.', api.setFriend),
+            session === null ? null : friendButton('Убрать из друзей', 'Убран из друзей.', api.deleteFriend),
+        ),
+        status,
     );
 }
 
-function userCard(user) {
+function userCard(api, user) {
     const interests = user.interests.length === 0
         ? '—'
         : el('ul', {}, user.interests.map((interest) => el('li', {}, interest)));
@@ -27,7 +61,7 @@ function userCard(user) {
             el('dt', {}, 'Интересы'), el('dd', {}, interests),
             el('dt', {}, 'ID'), el('dd', {}, user.id),
         ),
-        writeAction(user),
+        userActions(api, user),
     );
 }
 
@@ -52,7 +86,7 @@ export function renderProfile({ api, params, navigate, isCurrent }) {
             const user = await api.getUser(id);
 
             if (isCurrent() && thisLoad === latestLoad) {
-                output.replaceChildren(userCard(user));
+                output.replaceChildren(userCard(api, user));
             }
         } catch (error) {
             if (isCurrent() && thisLoad === latestLoad) {

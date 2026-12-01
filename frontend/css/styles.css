@@ -206,3 +206,16 @@ button:disabled { opacity: 0.6; cursor: wait; }
 textarea { resize: vertical; }
 .compose { margin-top: 0.9rem; }
 .compose .actions { margin-top: 0; }
+
+/* Лента: состояние живых обновлений и посты. */
+.live { margin: 0; padding: 0.4rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-size: 0.85rem; }
+.live[data-state="online"] { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.live[data-state="offline"] { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+
+.posts { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.post { min-width: 0; padding: 0.6rem 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.post.fresh { border-color: var(--accent); }
+.post-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 0.85rem; }
+.post-author { color: var(--accent); overflow-wrap: anywhere; }
+.post-badge { color: var(--muted); font-size: 0.75rem; }
+.post-text { margin: 0.3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

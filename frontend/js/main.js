@@ -2,12 +2,13 @@ import { createApi } from './api.js';
 import { el } from './dom.js';
 import { BACKENDS, clearSession, getBackend, getSession, setBackend } from './session.js';
 import { renderDialog } from './views/dialog.js';
+import { renderFeed } from './views/feed.js';
 import { renderLogin } from './views/login.js';
 import { renderProfile } from './views/profile.js';
 import { renderRegister } from './views/register.js';
 import { renderSearch } from './views/search.js';
 
-const views = { register: renderRegister, login: renderLogin, user: renderProfile, search: renderSearch, dialog: renderDialog };
+const views = { register: renderRegister, login: renderLogin, user: renderProfile, search: renderSearch, feed: renderFeed, dialog: renderDialog };
 
 const app = document.getElementById('app');
 const sessionBar = document.getElementById('session-bar');
@@ -15,6 +16,8 @@ const backendSelect = document.getElementById('backend-select');
 const api = createApi(getBackend);
 
 let navigationId = 0;
+/** Что сделать, уходя с текущего экрана (например, закрыть WebSocket). */
+let leaveActions = [];
 
 function navigate(hash) {
     location.hash = hash;
@@ -53,8 +56,12 @@ function renderSession() {
             class: 'secondary',
             onclick: () => {
                 clearSession();
-                renderSession();
-                navigate('#/login');
+                // Экран строится заново: он мог зависеть от сессии (лента держит соединение с её токеном).
+                if (location.hash === '#/login') {
+                    render();
+                } else {
+                    navigate('#/login');
+                }
             },
         }, 'Выйти'),
     );
@@ -63,6 +70,8 @@ function renderSession() {
 
 function render() {
     const current = ++navigationId;
+    leaveActions.forEach((action) => action());
+    leaveActions = [];
     const { name, params, query } = parseLocation();
 
     if (!Object.hasOwn(views, name)) {
@@ -85,6 +94,7 @@ function render() {
         query,
         navigate,
         isCurrent: () => current === navigationId,
+        onLeave: (action) => leaveActions.push(action),
         onSessionChange: renderSession,
     }));
 }

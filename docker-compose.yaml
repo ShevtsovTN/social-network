@@ -31,6 +31,12 @@ x-php-app: &php-app
     REDIS_HOST: redis
     REDIS_PORT: "6379"
     REDIS_PASSWORD: ${REDIS_PASSWORD}
+    # Доставка новых постов WebSocket-серверам (ДЗ «Онлайн-обновление ленты»). К RabbitMQ подключаются только
+    # долгоживущие процессы, php-fpm нет. Exchange у каждого приложения свой (RABBITMQ_EXCHANGE).
+    RABBITMQ_HOST: rabbitmq
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USER: ${RABBITMQ_USER}
+    RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
   depends_on:
     postgres:
       condition: service_healthy
@@ -293,6 +299,31 @@ services:
     networks:
       - backend
 
+  # --- RabbitMQ: доставка новых постов WebSocket-серверам (ДЗ «Онлайн-обновление ленты») ---
+  # Только доставка онлайн-уведомлений: очередь формирования ленты остаётся на Redis Streams. Сообщения не сохраняются
+  # на диск, после перезапуска всё объявляется заново. Веб-интерфейс: http://localhost:15672.
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    # Постоянное имя узла: от него зависит каталог данных брокера.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          cpus: "${RABBITMQ_CPUS:-1}"
+          memory: ${RABBITMQ_MEMORY:-512M}
+    networks:
+      - backend
+
   # --- Мониторинг (профиль monitoring: make monitoring-up) ---
   # Не входит в обычный запуск и в замеры. Если замер сделан с мониторингом, это указывается в отчёте.
   postgres-exporter-primary: &postgres-exporter
@@ -414,6 +445,7 @@ services:
     environment:
       <<: *php-env
       REDIS_KEY_PREFIX: native
+      RABBITMQ_EXCHANGE: native.feed.posted
 
   # Воркер ленты (ДЗ «Лента постов»): тот же образ и код, другой процесс. Читает события из Redis Streams и раскладывает
   # их по лентам. Не HTTP-сервис и не отдельное приложение. При любой ошибке инфраструктуры воркер завершается с кодом 1
@@ -423,16 +455,55 @@ services:
     working_dir: /app/apps/native
     command: ["php", "bin/feed-worker.php"]
     init: true
+    # Воркер не ждёт готовности RabbitMQ: без брокера ленты обновляются, теряются только онлайн-уведомления.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      haproxy:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     restart: unless-stopped
     environment:
       <<: *php-env
       REDIS_KEY_PREFIX: native
+      RABBITMQ_EXCHANGE: native.feed.posted
     # Воркер не считает argon2id, поэтому ему хватает меньше памяти, чем php-fpm; лимиты одинаковы у обоих воркеров приложений.
+    # Воркеров может быть несколько (одна consumer group, у каждого своё имя по hostname): число задаёт FEED_WORKERS,
+    # одинаково для обоих приложений.
     deploy:
+      replicas: ${FEED_WORKERS:-1}
       resources:
         limits:
           cpus: "1"
           memory: 256M
+
+  # WebSocket-сервер (ДЗ «Онлайн-обновление ленты»): тот же образ и код, другой процесс. Держит соединения канала
+  # /post/feed/posted за nginx-native и получает новые посты из RabbitMQ; к PostgreSQL и Redis не обращается.
+  # Число процессов задаёт WS_REPLICAS, одинаково для обоих приложений; лимиты у них тоже одинаковые.
+  ws-native:
+    <<: *php-app
+    working_dir: /app/apps/native
+    # Лимит памяти PHP выше 128 МБ из php.ini (900 соединений занимают около 100 МБ, нужен запас на всплеск отправок);
+    # одинаков у обоих серверов.
+    command: ["php", "-d", "memory_limit=192M", "bin/websocket-server.php"]
+    init: true
+    restart: unless-stopped
+    # Сервер стартует и без RabbitMQ: отвечает 503, пока связи нет.
+    depends_on:
+      rabbitmq:
+        condition: service_started
+    environment:
+      <<: *php-env
+      RABBITMQ_EXCHANGE: native.feed.posted
+    deploy:
+      replicas: ${WS_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "${WS_CPUS:-1}"
+          memory: ${WS_MEMORY:-256M}
 
   nginx-native:
     image: social-network-nginx-native
@@ -458,6 +529,7 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${SYMFONY_APP_SECRET}
       REDIS_KEY_PREFIX: symfony
+      RABBITMQ_EXCHANGE: symfony.feed.posted
 
   # Воркер ленты Symfony: та же роль, что у worker-native. Команда запускается от www-data: от root консоль оставила бы
   # в APP_VAR_DIR файлы, которые php-fpm потом не сможет перезаписать. init: true нужен, чтобы PHP как PID 1 получал SIGTERM.
@@ -467,6 +539,16 @@ services:
     command: ["php", "bin/console", "feed:work"]
     user: www-data
     init: true
+    # Воркер не ждёт готовности RabbitMQ: без брокера ленты обновляются, теряются только онлайн-уведомления.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      haproxy:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     restart: unless-stopped
     environment:
       <<: *php-env
@@ -474,11 +556,37 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${SYMFONY_APP_SECRET}
       REDIS_KEY_PREFIX: symfony
+      RABBITMQ_EXCHANGE: symfony.feed.posted
     deploy:
+      replicas: ${FEED_WORKERS:-1}
       resources:
         limits:
           cpus: "1"
           memory: 256M
+
+  # WebSocket-сервер Symfony: та же роль, что у ws-native, за nginx-symfony. Команда запускается от www-data.
+  ws-symfony:
+    <<: *php-app
+    working_dir: /app/apps/symfony
+    command: ["php", "-d", "memory_limit=192M", "bin/console", "websocket:serve"]
+    user: www-data
+    init: true
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_started
+    environment:
+      <<: *php-env
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_SECRET: ${SYMFONY_APP_SECRET}
+      RABBITMQ_EXCHANGE: symfony.feed.posted
+    deploy:
+      replicas: ${WS_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "${WS_CPUS:-1}"
+          memory: ${WS_MEMORY:-256M}
 
   nginx-symfony:
     image: social-network-nginx-symfony

@@ -5,9 +5,10 @@ declare(strict_types=1);
 /**
  * Composition root: единственное место, где создаются объекты и связываются зависимости.
  * Автовайринга нет, всё собирается руками. Возвращает готовые к использованию объекты,
- * ключ массива это имя класса (кроме воркера ленты, там фабрика).
+ * ключ массива это имя класса (кроме воркера ленты и WebSocket-сервера, там фабрики).
  */
 
+use Amp\Http\Server\DefaultErrorHandler;
 use SocialNetwork\Core\Application\AddFriend\AddFriendHandler;
 use SocialNetwork\Core\Application\ApplyFeedEvent\ApplyFeedEventHandler;
 use SocialNetwork\Core\Application\Authenticate\AuthenticateHandler;
@@ -34,6 +35,11 @@ use SocialNetwork\NativeApp\Infrastructure\Persistence\PrimaryFallbackUserReposi
 use SocialNetwork\NativeApp\Infrastructure\Queue\FeedEventSerializer;
 use SocialNetwork\NativeApp\Infrastructure\Queue\RedisFeedEventConsumer;
 use SocialNetwork\NativeApp\Infrastructure\Queue\RedisFeedEventPublisher;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\PostExchange;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\PostNotificationSerializer;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\RabbitMqPostNotifier;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\RabbitMqPostSubscriber;
+use SocialNetwork\NativeApp\Infrastructure\RabbitMq\RabbitMqSettings;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisConnection;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisFeedCache;
 use SocialNetwork\NativeApp\Infrastructure\Redis\RedisKeyspace;
@@ -43,6 +49,7 @@ use SocialNetwork\NativeApp\Infrastructure\Security\HmacTokenService;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomMessageIdGenerator;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomPostIdGenerator;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomUserIdGenerator;
+use SocialNetwork\NativeApp\Infrastructure\StderrLogger;
 use SocialNetwork\NativeApp\Infrastructure\SystemClock;
 use SocialNetwork\NativeApp\Presentation\Http\Application;
 use SocialNetwork\NativeApp\Presentation\Http\Auth\RequestAuthenticator;
@@ -62,6 +69,9 @@ use SocialNetwork\NativeApp\Presentation\Http\Controller\UpdatePostController;
 use SocialNetwork\NativeApp\Presentation\Http\Error\ErrorHandler;
 use SocialNetwork\NativeApp\Presentation\Http\Routing\Route;
 use SocialNetwork\NativeApp\Presentation\Http\Routing\Router;
+use SocialNetwork\NativeApp\Presentation\WebSocket\PostFeedAcceptor;
+use SocialNetwork\NativeApp\Presentation\WebSocket\PostFeedServer;
+use SocialNetwork\NativeApp\Presentation\WebSocket\ReaderConnections;
 
 $requireEnv = static function (string $name): string {
     $value = getenv($name);
@@ -171,6 +181,22 @@ $feedEventPublisher = $once(static fn (): RedisFeedEventPublisher => new RedisFe
 // реплика может отставать, а свежий пост или правка не должны теряться. Подключение к Redis обычное, не постоянное,
 // с таймаутом чтения больше блокирующего ожидания XREADGROUP (5 с), иначе phpredis оборвёт соединение.
 // Зависшее событие (воркер упал на середине) другой экземпляр забирает через 30 с.
+// Новые посты воркер отправляет в RabbitMQ (ДЗ «Онлайн-обновление ленты»): операция ограничена 2 с, после неудачи
+// 10 с попытки не делаются, чтобы недоступный брокер не тормозил обновление лент.
+$rabbitMqSettings = $once(static fn (): RabbitMqSettings => new RabbitMqSettings(
+    $requireEnv('RABBITMQ_HOST'),
+    (int) $requireEnv('RABBITMQ_PORT'),
+    $requireEnv('RABBITMQ_USER'),
+    $requireEnv('RABBITMQ_PASSWORD'),
+));
+$postExchange = $once(static fn (): PostExchange => new PostExchange($requireEnv('RABBITMQ_EXCHANGE')));
+$postNotifier = $once(static fn (): RabbitMqPostNotifier => new RabbitMqPostNotifier(
+    $rabbitMqSettings(),
+    $postExchange(),
+    new PostNotificationSerializer(),
+    2.0,
+    10.0,
+));
 $workerRedisConnection = $once(static fn (): RedisConnection => new RedisConnection(
     $requireEnv('REDIS_HOST'),
     (int) $requireEnv('REDIS_PORT'),
@@ -193,11 +219,32 @@ $feedWorker = $once(static fn (): ProcessNextFeedEventHandler => new ProcessNext
         $primaryFeedSource(),
         new RedisFeedCache($workerRedisConnection(), $redisKeyspace(), $feedTtlSeconds),
         new RedisPostCache($workerRedisConnection(), $redisKeyspace(), $postTtlSeconds),
+        $postNotifier(),
+        // Продолжение раздачи поста воркер ставит в тот же стрим через своё соединение.
+        new RedisFeedEventPublisher($workerRedisConnection(), $redisKeyspace(), new FeedEventSerializer()),
     ),
 ));
 $requestAuthenticator = $once(static fn (): RequestAuthenticator => new RequestAuthenticator(
     new AuthenticateHandler($tokenService()),
 ));
+
+// WebSocket-сервер (bin/websocket-server.php, ДЗ «Онлайн-обновление ленты»): тот же код приложения отдельным процессом.
+// К PostgreSQL и Redis не обращается: токен проверяется по подписи, уведомления приходят из RabbitMQ. Не больше
+// 5 соединений на читателя и 900 на процесс: цикл событий на stream_select роняет процесс примерно на 1019-м.
+$webSocketServer = $once(static function () use ($rabbitMqSettings, $postExchange, $tokenService): PostFeedServer {
+    $logger = new StderrLogger('[native]');
+    $subscriptions = new RabbitMqPostSubscriber($rabbitMqSettings(), $postExchange(), $logger, 2.0);
+    $connections = new ReaderConnections($subscriptions, 5, 900);
+
+    return new PostFeedServer(
+        // Путь канала из AsyncAPI-спецификации OTUS; поле author_user_id в сообщении оставлено в snake_case, как в ней.
+        new PostFeedAcceptor(new AuthenticateHandler($tokenService()), $connections, new DefaultErrorHandler()),
+        $connections,
+        $subscriptions,
+        $logger,
+        '0.0.0.0:8090',
+    );
+});
 
 // Presentation: handler'ы (Application) собираются вместе с контроллером, когда маршрут подошёл.
 $errorHandler = new ErrorHandler();
@@ -257,7 +304,8 @@ $router = new Router([
 return [
     Application::class => new Application($router, $errorHandler),
     ErrorHandler::class => $errorHandler,
-    // Единственное исключение из «готовых объектов»: фабрика. Воркеру нужны все зависимости сразу,
+    // Исключения из «готовых объектов»: фабрики долгоживущих процессов. Им нужны все зависимости сразу,
     // а HTTP-запросы не должны их создавать.
     ProcessNextFeedEventHandler::class => $feedWorker,
+    PostFeedServer::class => $webSocketServer,
 ];
