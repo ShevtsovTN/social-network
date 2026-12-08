@@ -1,0 +1,7 @@
+operation,clients,tps,statement_latency_ms,transaction_latency_ms,failed,coordinator_cpu_percent,worker_cpu_percent_avg
+send,8,3481.772367,2.245,2.298,0,59,16
+send,32,4713.203645,6.170,6.789,0,93,25
+send,128,3048.323700,33.344,41.990,0,102,24
+list,8,5463.045879,0.925,1.464,0,101,25
+list,32,3693.667476,5.753,8.663,0,101,24
+list,128,3117.468312,29.324,41.059,0,99,28

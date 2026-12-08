@@ -1,0 +1,10 @@
+memtx_memory:	33554432
+первая ошибка после 260339 сообщений: Failed to allocate 186 bytes in slab allocator for memtx_tuple
+использовано квоты: 100.00%, арена: 84.8%
+статус экземпляра:	running
+чтение работает, страница из сообщений:	50
+ещё 100 попыток записи: ошибок 100
+после удаления 1000 сообщений: записей прошло 0 из 100, ошибка: Failed to allocate 186 bytes in slab allocator for memtx_tuple
+после снимка: записей прошло 0 из 100, ошибка: Failed to allocate 186 bytes in slab allocator for memtx_tuple
+после удаления ещё 50000 сообщений: записей прошло 101 из 100
+использовано квоты: 100.00%, арена: 84.5%, items_used_ratio: 99.68%

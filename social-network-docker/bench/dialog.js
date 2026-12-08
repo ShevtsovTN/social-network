@@ -2,7 +2,7 @@
 // Выбор диалога повторяет перекос сида: 10% запросов — горячий диалог, 20% — «Леди Гага», остальное — фон.
 // MODE=rate (по умолчанию): постоянный поток запросов SEND_RPS и LIST_RPS в секунду, не зависящий от скорости ответов —
 // так паузы и замедления во время решардинга видны, а не маскируются снижением нагрузки.
-// MODE=max: VUS виртуальных пользователей без пауз (только отправка) — поиск пропускной способности.
+// MODE=max: VUS виртуальных пользователей без пауз — поиск пропускной способности; OPERATION=send (по умолчанию) или list.
 // Каждый запрос пишется в лог строкой «REQ <мс окончания> <send|list> <статус> <длительность мс> <метка|->».
 // Метка — текст отправленного сообщения (load:<RUN>:<номер>): по ней потом проверяется, что подтверждённые сообщения есть в БД.
 // Параметры через -e: BASE_URL, RUN, DURATION, MODE, SEND_RPS, LIST_RPS, VUS, LOG (1 — писать строки REQ).
@@ -27,6 +27,7 @@ const gaga = pairs('gaga');
 const background = pairs('background');
 
 const mode = __ENV.MODE || 'rate';
+const operation = __ENV.OPERATION || 'send';
 
 function arrival(name, rate) {
     return {
@@ -43,7 +44,7 @@ function arrival(name, rate) {
 
 export const options = {
     scenarios: mode === 'max'
-        ? { send: { executor: 'constant-vus', exec: 'send', vus: Number(__ENV.VUS), duration: __ENV.DURATION } }
+        ? { [operation]: { executor: 'constant-vus', exec: operation, vus: Number(__ENV.VUS), duration: __ENV.DURATION } }
         : { send: arrival('send', Number(__ENV.SEND_RPS)), list: arrival('list', Number(__ENV.LIST_RPS)) },
     summaryTrendStats: ['avg', 'med', 'p(95)', 'p(99)', 'max'],
     discardResponseBodies: true,
