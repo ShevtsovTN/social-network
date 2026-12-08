@@ -11,6 +11,8 @@ services:
       - .:/app
     environment:
       <<: *xdebug
+      # Только для интеграционных тестов (удаление своих сообщений в Tarantool); в bench пароля admin у приложений нет.
+      TARANTOOL_ADMIN_PASSWORD: ${TARANTOOL_ADMIN_PASSWORD}
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -45,6 +47,8 @@ services:
       - .:/app
     environment:
       <<: *xdebug
+      # Только для интеграционных тестов (удаление своих сообщений в Tarantool); в bench пароля admin у приложений нет.
+      TARANTOOL_ADMIN_PASSWORD: ${TARANTOOL_ADMIN_PASSWORD}
       # В dev Symfony пересобирает контейнер при изменении конфигов; bench остаётся на prod.
       APP_ENV: dev
       APP_DEBUG: "1"

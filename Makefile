@@ -1,7 +1,7 @@
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help init up down debug-on debug-off build logs ps install test-core test-native test-symfony console bench-up bench-down bench-get compare reset-db seed monitoring-up monitoring-down repl-rebuild repl-failover repl-status repl-sync repl-async bench-write bench-search-queries bench-search bench-get-ids bench-read explain-feed bench-plot redis-cli redis-flush worker-restart worker-logs ws-restart ws-logs compare-infrastructure dialogs-psql dialogs-status dialogs-migrate seed-posts-file seed-feed reset-feed bench-feed-readers bench-feed bench-fanout seed-dialogs dialogs-rebuild dialogs-skew bench-dialog-users bench-dialog-reshard bench-dialog-scale bench-dialog-plot bench-realtime
+.PHONY: help init up down debug-on debug-off build logs ps install test-core test-native test-symfony console bench-up bench-down bench-get compare reset-db seed monitoring-up monitoring-down repl-rebuild repl-failover repl-status repl-sync repl-async bench-write bench-search-queries bench-search bench-get-ids bench-read explain-feed bench-plot redis-cli redis-flush worker-restart worker-logs ws-restart ws-logs compare-infrastructure dialogs-psql dialogs-status dialogs-migrate seed-posts-file seed-feed reset-feed bench-feed-readers bench-feed bench-fanout seed-dialogs dialogs-rebuild dialogs-skew bench-dialog-users bench-dialog-reshard bench-dialog-scale bench-dialog-plot bench-realtime bench-dialog tarantool-console tarantool-status tarantool-test seed-dialogs-tarantool verify-dialogs-tarantool bench-dialog-storage tarantool-durability tarantool-restart tarantool-memory
 
 help: ## Список команд
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -163,6 +163,37 @@ dialogs-skew: ## Распределение сообщений по воркер
 
 bench-dialog-users: ## Выгрузить пары участников с токенами для нагрузки на диалоги (dialog-users.csv, нужен make seed-dialogs)
 	./social-network-docker/bench/dialog-users.sh
+
+bench-dialog: ## Замер диалогов через HTTP (k6, оба приложения) для ДЗ «In-Memory СУБД»: make bench-dialog PHASE=citus [APPS="native symfony"] [MAX_LEVELS="8 32"] [RATES="200:100 400:200"] [DURATION=30s]
+	PHASE=$(PHASE) ./social-network-docker/bench/dialog.sh
+
+tarantool-console: ## Консоль Tarantool (control socket внутри контейнера, без пароля): make tarantool-console
+	$(COMPOSE) exec tarantool console
+
+tarantool-status: ## Tarantool: статус, режим WAL, память под данные, число сообщений
+	@echo "return {status = box.info.status, wal_mode = box.cfg.wal_mode, memtx_memory = box.cfg.memtx_memory, messages = box.space.dialog_messages:count(), slab = box.slab.info()}" | $(COMPOSE) exec -T tarantool console
+
+tarantool-test: ## Проверить UDF и права Tarantool (очищает space: только на стенде без засеянных данных)
+	$(COMPOSE) exec -T tarantool sh -c 'unset TT_INSTANCE_NAME TT_APP_NAME TT_CONFIG TT_WAL_MODE TT_MEMTX_MEMORY; exec tarantool -' < social-network-docker/tarantool/test-udf.lua
+
+seed-dialogs-tarantool: ## Скопировать сообщения диалогов из Citus в Tarantool (нужен make seed-dialogs; REPLACE=1 очищает space перед загрузкой)
+	./db/dialogs/seed/seed-tarantool.sh
+
+verify-dialogs-tarantool: ## Сверить копию в Tarantool с Citus: число, контрольная сумма, страницы 300 диалогов через UDF
+	./db/dialogs/seed/verify-tarantool.sh
+
+bench-dialog-storage: ## Замер хранилища диалогов в обход PHP: make bench-dialog-storage STORAGE=citus|tarantool PHASE=имя (pgbench для Citus, Lua-клиент для Tarantool)
+	@if [ "$(STORAGE)" = "tarantool" ]; then PHASE=$(PHASE) ./social-network-docker/bench/dialog-storage-tarantool.sh; \
+	else PHASE=$(PHASE) ./social-network-docker/bench/dialog-storage.sh; fi
+
+tarantool-durability: ## Tarantool: kill -9 под нагрузкой на запись, потери подтверждённых сообщений и время восстановления (WAL write и fsync)
+	./social-network-docker/bench/tarantool-durability.sh
+
+tarantool-restart: ## Tarantool: перезапуск под HTTP-нагрузкой (ошибки по времени, потери): make tarantool-restart [APP=native]
+	./social-network-docker/bench/tarantool-restart.sh
+
+tarantool-memory: ## Tarantool: что происходит при исчерпании memtx_memory (одноразовый экземпляр на 32 МБ)
+	./social-network-docker/bench/tarantool-memory.sh
 
 bench-realtime: ## Замер обновления ленты по WebSocket (k6): make bench-realtime [PHASE=bench] [APPS="native symfony"] [LEVELS="соединения:процессы:постов-в-с ..."] (после make bench-up, make seed и make seed-feed)
 	PHASE=$(PHASE) ./social-network-docker/bench/realtime.sh

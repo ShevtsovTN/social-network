@@ -14,11 +14,14 @@
   Ходит в оба приложения через `nginx-frontend` (dev-only), контракт не меняет.
 - Подключения к БД: запись и логин идут на primary (`DB_HOST`), `get` и `search` на реплики через HAProxy (`DB_READ_HOST`).
   Диалоги хранятся в отдельном кластере Citus (`DIALOGS_DB_HOST`, координатор), его схема в `db/dialogs/migrations/`.
+  Альтернативное хранилище диалогов — Tarantool (ДЗ «In-Memory СУБД»); выбор `DIALOGS_STORAGE=citus|tarantool` в composition root.
 - `social-network-docker/`: Dockerfile'ы и конфиги php-fpm, nginx, postgres.
   `docker-compose.yaml` и `.env` лежат в корне репозитория.
 - `db/migrations/`: общая SQL-схема для обоих приложений.
 - `db/seed/`: генерация миллиона анкет из `people.v2.csv` (`make seed`, файл CSV в git не хранится) и данных ленты (`make seed-feed`:
   друзья и посты у 100 тысяч активных пользователей, тексты из `posts.txt`, `make seed-posts-file`, файл в git не хранится).
+- `db/dialogs/seed/`: сид диалогов в Citus (`make seed-dialogs`) и копия в Tarantool (`make seed-dialogs-tarantool`, сверка
+  `make verify-dialogs-tarantool`: число, контрольная сумма и страницы через UDF); источник набора данных остаётся Citus.
 - Реализации портов (PDO-репозиторий, хешер, токены) пишутся в каждом приложении
   отдельно, но обязаны проходить одни и те же contract-тесты из `core/tests/Contract`.
 - Оба приложения дают идентичный HTTP- и WebSocket-контракт на одной БД
@@ -62,8 +65,14 @@
   Согласованные composer-зависимости (в обоих приложениях, в `core` их нет): `amphp/websocket-server`, `thesis/amqp`
   и те пакеты из их поставки, которые код использует напрямую: `amphp/amp`, `amphp/http`, `amphp/http-server`,
   `amphp/socket`, `amphp/websocket`, `psr/log`, а в тестах `league/uri`.
+- In-Memory СУБД разрешена только в рамках ДЗ «Применение In-Memory СУБД» (ветка `homework-inmemory`, отчёт в
+  `docs/homework-inmemory/`): Tarantool хранит только сообщения диалогов, один экземпляр, без шардирования (vshard) и
+  репликации. Пользователи, друзья и посты остаются в PostgreSQL. Citus остаётся рабочим вторым хранилищем диалогов:
+  без него нет замера «до»; оба хранилища реализуют один порт `MessageRepository` и проходят один contract-тест.
+  Согласованная composer-зависимость (в обоих приложениях, в `core` её нет): `tarantool/client` ^0.11 и пакеты из её
+  поставки (`rybakit/msgpack`, `symfony/uid`). Расширение `tarantool` из PECL не ставится.
 - Монолит: никаких отдельных сервисов, очередей, брокеров сверх разрешённых выше. Инфраструктура БД и наблюдаемости
-  (реплики PostgreSQL, координатор и воркеры Citus, HAProxy, Prometheus, postgres_exporter, redis_exporter, cAdvisor, Grafana)
+  (реплики PostgreSQL, координатор и воркеры Citus, Tarantool, HAProxy, Prometheus, postgres_exporter, redis_exporter, cAdvisor, Grafana)
   сервисами приложения не считается; приложений остаётся два.
   Redis (кэш ленты и Redis Streams) и RabbitMQ тоже инфраструктура, а не сервисы приложения; воркер fan-out и
   WebSocket-сервер — тот же код приложения, запущенный отдельными процессами, а не отдельные сервисы.
@@ -155,6 +164,28 @@
   обрабатывается заново. Воркеров может быть несколько (`FEED_WORKERS`, одинаково у обоих приложений), общего порядка
   событий нет, поэтому каждая запись воркера в кэш перепроверяется чтением из primary: удалённый пост убирается, изменённый
   переписывается, лента разорвавшего дружбу сбрасывается. Гонка чтения ленты из отстающей реплики с воркером остаётся.
+
+- Контракт ДЗ «Применение In-Memory СУБД» не меняется: HTTP-эндпоинты диалогов и их ответы те же, `docs/openapi.json`
+  не трогается. Меняется только хранилище за портом `MessageRepository`; переключатель `DIALOGS_STORAGE` читается в
+  composition root обоих приложений одинаково (`citus` по умолчанию, `tarantool`).
+- Логика хранения живёт в UDF на стороне Tarantool (Lua, `social-network-docker/tarantool/`): `dialogs.send` (проверки
+  данных, дублирующие CHECK из SQL, вставка, отказ на повторный id) и `dialogs.list` (страница диалога с курсором `before`,
+  обход индекса с конца). Приложения вызывают только эти функции через `call`: прямых `select/insert/replace` в space из PHP нет,
+  у пользователя приложения есть право `execute` на функции и нет прав на space. Доменная логика (`DialogId`, value objects,
+  правила сообщения, проверка получателя в PostgreSQL, генерация UUIDv7) остаётся в `core` и приложениях.
+- Модель в Tarantool: space `dialog_messages`, первичный индекс `(dialog_id, id)`, других индексов нет. Порядок по `id`
+  (UUIDv7, он же курсор) — часть контракта порта; тип хранения `id` выбирается опытом, чтобы порядок совпадал с хронологией.
+- Tarantool: один экземпляр, memtx + WAL + снапшоты, лимиты контейнера 1 CPU и 1 ГБ (`TARANTOOL_CPUS`, `TARANTOOL_MEMORY`),
+  `memtx_memory` около 75% лимита. Режим WAL (`write` по умолчанию и `fsync`, ближе к коммиту PostgreSQL) указывается в каждом
+  замере. Ресурсы хранилищ не равны (Citus: координатор 1 CPU и 4 воркера по 0,5 CPU), отчёт говорит об этом прямо.
+  Доступ к Tarantool: `TARANTOOL_HOST`, `TARANTOOL_PORT`, `TARANTOOL_USER`, `TARANTOOL_PASSWORD`; постоянное соединение в php-fpm,
+  как у PDO.
+- Нагрузочное сравнение «до и после» идёт на одном наборе данных (те же 2 млн сообщений: в Tarantool копия из Citus),
+  одним и тем же сценарием k6 (`make bench-dialog PHASE=citus|tarantool`) и одним замером хранилища мимо PHP
+  (`dialog-storage.sh`: pgbench для Citus, равнозначный Lua-замер для Tarantool). Итоги в `docs/homework-inmemory/results/`.
+  Свои сообщения замеры удаляют. Замеры только в режиме bench.
+- Данные в Tarantool переживают перезапуск (WAL и снапшоты), но не потерю тома; пределы по памяти и поведение при
+  исчерпании `memtx_memory` описываются в отчёте.
 
 ## Команды
 Определены в `Makefile`, список: `make help`.

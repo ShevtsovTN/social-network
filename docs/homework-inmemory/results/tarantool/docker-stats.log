@@ -1,0 +1,1151 @@
+# native max-send-v8
+11:07:53
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=70.06% mem=121.6MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=17.99MiB / 512MiB
+social-network-php-native-1 cpu=207.95% mem=19.88MiB / 512MiB
+social-network-tarantool-1 cpu=32.88% mem=984.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.31% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:08:01
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=52.38% mem=122.7MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.49% mem=20.38MiB / 512MiB
+social-network-tarantool-1 cpu=30.86% mem=984.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.46% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.56% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.51% mem=325.6MiB / 512MiB
+11:08:08
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=56.73% mem=122.2MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.11% mem=20.12MiB / 512MiB
+social-network-tarantool-1 cpu=34.69% mem=985MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.39% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:08:16
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=54.52% mem=123.2MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.09% mem=20.15MiB / 512MiB
+social-network-tarantool-1 cpu=30.68% mem=985.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.37% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.70% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.07% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.68% mem=325.6MiB / 512MiB
+11:08:23
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=53.54% mem=123.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=208.13% mem=20.16MiB / 512MiB
+social-network-tarantool-1 cpu=33.04% mem=985.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.09% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.08% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.09% mem=325.6MiB / 512MiB
+11:08:31
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=49.41% mem=123MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.42% mem=21.14MiB / 512MiB
+social-network-tarantool-1 cpu=30.06% mem=985.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.36% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.39% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.27% mem=325.6MiB / 512MiB
+# native max-list-v8
+11:08:38
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=45.98% mem=122.6MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=193.18% mem=20.49MiB / 512MiB
+social-network-tarantool-1 cpu=100.39% mem=985.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.18% mem=324.5MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:08:46
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=46.10% mem=123.2MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=199.38% mem=19.98MiB / 512MiB
+social-network-tarantool-1 cpu=100.41% mem=985.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.20% mem=261.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.20% mem=85.61MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.42% mem=325.6MiB / 512MiB
+11:08:54
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=43.42% mem=124.2MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=192.91% mem=19.75MiB / 512MiB
+social-network-tarantool-1 cpu=100.52% mem=986.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.24% mem=324.5MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:09:01
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=42.41% mem=122.8MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=196.77% mem=19.72MiB / 512MiB
+social-network-tarantool-1 cpu=100.21% mem=985.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.23% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.32% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.33% mem=325.6MiB / 512MiB
+11:09:09
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=40.73% mem=122.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=191.17% mem=19.96MiB / 512MiB
+social-network-tarantool-1 cpu=100.49% mem=985.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=1.84% mem=328.5MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:09:16
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=48.24% mem=123.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=199.10% mem=19.7MiB / 512MiB
+social-network-tarantool-1 cpu=100.19% mem=986.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.25% mem=261.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.25% mem=85.61MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.54% mem=325.7MiB / 512MiB
+# native max-send-v32
+11:09:24
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=61.20% mem=124MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.59% mem=21.23MiB / 512MiB
+social-network-tarantool-1 cpu=32.32% mem=985.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:09:31
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=63.58% mem=123.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=208.43% mem=19.95MiB / 512MiB
+social-network-tarantool-1 cpu=30.28% mem=985.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.47% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.49% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.49% mem=325.6MiB / 512MiB
+11:09:39
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=57.50% mem=124.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=208.91% mem=20.23MiB / 512MiB
+social-network-tarantool-1 cpu=33.44% mem=986MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:09:46
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=55.36% mem=124.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=205.87% mem=19.64MiB / 512MiB
+social-network-tarantool-1 cpu=30.25% mem=985.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.40% mem=262.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.36% mem=86.29MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.16% mem=329.1MiB / 512MiB
+11:09:54
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=55.32% mem=123.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=207.51% mem=21.2MiB / 512MiB
+social-network-tarantool-1 cpu=30.59% mem=986.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:10:01
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=121.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=100.19% mem=996.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.4MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.09% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+# native max-list-v32
+11:10:09
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=55.05% mem=124MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=196.77% mem=20MiB / 512MiB
+social-network-tarantool-1 cpu=100.29% mem=986.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:10:16
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=51.91% mem=124.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=197.28% mem=19.97MiB / 512MiB
+social-network-tarantool-1 cpu=99.47% mem=986.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:10:24
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=46.09% mem=123.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=194.54% mem=19.98MiB / 512MiB
+social-network-tarantool-1 cpu=100.56% mem=907.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.08% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.07% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:10:32
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=45.08% mem=123.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=192.96% mem=19.98MiB / 512MiB
+social-network-tarantool-1 cpu=100.69% mem=904.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.07% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:10:39
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=44.10% mem=124.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=193.73% mem=19.98MiB / 512MiB
+social-network-tarantool-1 cpu=100.11% mem=904.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:10:47
+# native rate-s200-l100
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.35% mem=123MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=11.15% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=4.43% mem=903.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:10:54
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.13% mem=126.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=11.98% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=4.74% mem=903.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:11:02
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.82% mem=126.8MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=12.13% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=4.82% mem=903.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:11:09
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.21% mem=126.6MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=11.99% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=3.83% mem=903.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.08% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.57MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:11:17
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.17% mem=126.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=11.64% mem=19.61MiB / 512MiB
+social-network-tarantool-1 cpu=4.63% mem=903.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.41% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.56MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:11:24
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=3.63% mem=126.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=11.72% mem=19.61MiB / 512MiB
+social-network-tarantool-1 cpu=3.88% mem=904.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.66MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+# native rate-s400-l200
+11:11:32
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=6.34% mem=126.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=22.59% mem=19.86MiB / 512MiB
+social-network-tarantool-1 cpu=7.97% mem=903.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.48% mem=105.2MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.25MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.07% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.2MiB / 512MiB
+11:11:39
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=5.25% mem=123.6MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=17.89% mem=19.88MiB / 512MiB
+social-network-tarantool-1 cpu=6.44% mem=904.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.25MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.2MiB / 512MiB
+11:11:48
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=6.69% mem=126.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=22.82% mem=19.86MiB / 512MiB
+social-network-tarantool-1 cpu=7.94% mem=903.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.47% mem=261.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.35% mem=85.54MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.48% mem=325.6MiB / 512MiB
+11:11:55
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=6.51% mem=126.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=22.60% mem=19.63MiB / 512MiB
+social-network-tarantool-1 cpu=10.18% mem=903.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.36% mem=85.35MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.74% mem=324.5MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.36% mem=325.2MiB / 512MiB
+11:12:03
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=6.66% mem=126.6MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=22.61% mem=20.13MiB / 512MiB
+social-network-tarantool-1 cpu=7.90% mem=903.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.42% mem=261.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.41% mem=85.44MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.42% mem=325.4MiB / 512MiB
+11:12:11
+# native rate-s800-l400
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=121.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.61MiB / 512MiB
+social-network-tarantool-1 cpu=95.81% mem=904MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.25MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.05% mem=324.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.2MiB / 512MiB
+11:12:18
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=13.06% mem=127.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=44.25% mem=19.89MiB / 512MiB
+social-network-tarantool-1 cpu=14.54% mem=904MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.57% mem=261.6MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.52% mem=85.42MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.53% mem=325.3MiB / 512MiB
+11:12:26
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=13.27% mem=127.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=44.60% mem=20.17MiB / 512MiB
+social-network-tarantool-1 cpu=17.16% mem=904.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.25MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.2MiB / 512MiB
+11:12:33
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=11.97% mem=127MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=39.49% mem=20.13MiB / 512MiB
+social-network-tarantool-1 cpu=14.54% mem=904.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.56% mem=262.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.64% mem=86.32MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.26% mem=329.5MiB / 512MiB
+11:12:41
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=13.23% mem=127.3MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=44.18% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=17.62% mem=904.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.58MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.05% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:12:48
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=13.34% mem=127MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=44.34% mem=19.64MiB / 512MiB
+social-network-tarantool-1 cpu=15.41% mem=904.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.1MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.25MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=323.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.2MiB / 512MiB
+# native rate-s1600-l800
+11:12:56
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=20.84% mem=127.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=69.77% mem=19.96MiB / 512MiB
+social-network-tarantool-1 cpu=25.81% mem=904.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=260.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=104.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.31% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.31% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.36% mem=325.2MiB / 512MiB
+11:13:03
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=21.60% mem=127.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=71.08% mem=20.45MiB / 512MiB
+social-network-tarantool-1 cpu=24.99% mem=904.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=260.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=104.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.03% mem=325.2MiB / 512MiB
+11:13:11
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=21.30% mem=127.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=70.51% mem=20.18MiB / 512MiB
+social-network-tarantool-1 cpu=26.65% mem=905.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=260.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=104.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.2MiB / 512MiB
+11:13:18
+social-network-nginx-symfony-1 cpu=0.01% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=21.43% mem=127.8MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=71.29% mem=19.93MiB / 512MiB
+social-network-tarantool-1 cpu=25.15% mem=904.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=260.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=104.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.2MiB / 512MiB
+11:13:26
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=21.94% mem=127.7MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=72.92% mem=19.93MiB / 512MiB
+social-network-tarantool-1 cpu=28.08% mem=904.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=260.5MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=104.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.2MiB / 512MiB
+11:13:33
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=21.32% mem=127.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=70.75% mem=20.15MiB / 512MiB
+social-network-tarantool-1 cpu=24.67% mem=904.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.4MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.2MiB / 512MiB
+# native rate-s2400-l1200
+11:13:41
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=34.87% mem=127.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=110.90% mem=20.2MiB / 512MiB
+social-network-tarantool-1 cpu=38.66% mem=912.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.1MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.27MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.2MiB / 512MiB
+11:13:48
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=34.67% mem=128.5MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=112.50% mem=20.43MiB / 512MiB
+social-network-tarantool-1 cpu=36.21% mem=905.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.90% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+11:13:56
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=33.96% mem=128.1MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=110.77% mem=19.95MiB / 512MiB
+social-network-tarantool-1 cpu=37.16% mem=905MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.31% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.36% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.08% mem=325.6MiB / 512MiB
+11:14:04
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=34.63% mem=128.4MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=110.37% mem=19.92MiB / 512MiB
+social-network-tarantool-1 cpu=36.69% mem=905.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+11:14:11
+social-network-nginx-symfony-1 cpu=0.00% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=34.39% mem=128.7MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=111.06% mem=20.46MiB / 512MiB
+social-network-tarantool-1 cpu=36.80% mem=905.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.03% mem=325.6MiB / 512MiB
+11:14:19
+social-network-nginx-symfony-1 cpu=0.01% mem=118.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.01% mem=121.2MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=18MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=100.12% mem=916.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.93% mem=105.2MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+# symfony max-send-v8
+11:14:26
+social-network-nginx-symfony-1 cpu=32.10% mem=122.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=201.75% mem=24.91MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=14.05% mem=905.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.07% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:14:34
+social-network-nginx-symfony-1 cpu=19.72% mem=121.7MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.19% mem=24.48MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=14.17% mem=906.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.20% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+11:14:41
+social-network-nginx-symfony-1 cpu=22.89% mem=122.6MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=204.85% mem=24.74MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=14.56% mem=905.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:14:49
+social-network-nginx-symfony-1 cpu=23.05% mem=122.1MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=201.99% mem=24.43MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=15.11% mem=906MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.26% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:14:56
+social-network-nginx-symfony-1 cpu=20.61% mem=121.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.11% mem=24.97MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=15.16% mem=906.1MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:15:04
+# symfony max-list-v8
+social-network-nginx-symfony-1 cpu=18.06% mem=123.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=121.09% mem=24.8MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=74.47% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:15:12
+social-network-nginx-symfony-1 cpu=23.85% mem=122.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.01% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=201.01% mem=24.55MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.62MiB / 512MiB
+social-network-tarantool-1 cpu=58.17% mem=906.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=2.96% mem=324.7MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:15:20
+social-network-nginx-symfony-1 cpu=23.67% mem=122.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=203.51% mem=25.29MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=55.42% mem=907.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.11% mem=261.6MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.08% mem=86.13MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.3MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.10% mem=325.9MiB / 512MiB
+11:15:27
+social-network-nginx-symfony-1 cpu=24.07% mem=122.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=202.46% mem=24.52MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=59.86% mem=906.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.08% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.29% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.19% mem=325.1MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:15:35
+social-network-nginx-symfony-1 cpu=22.71% mem=121.7MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=201.30% mem=24.48MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=55.84% mem=906.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=2.93% mem=262.1MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=2.91% mem=84.95MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=2.84% mem=326.1MiB / 512MiB
+11:15:43
+social-network-nginx-symfony-1 cpu=24.28% mem=122.7MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.01% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=203.22% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=59.16% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=323.4MiB / 512MiB
+# symfony max-send-v32
+11:15:50
+social-network-nginx-symfony-1 cpu=27.64% mem=122.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=202.57% mem=25.01MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=14.35% mem=906.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=323.4MiB / 512MiB
+11:15:58
+social-network-nginx-symfony-1 cpu=29.29% mem=123.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.25% mem=25.54MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=16.98% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=323.4MiB / 512MiB
+11:16:05
+social-network-nginx-symfony-1 cpu=29.05% mem=122.5MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=206.05% mem=25.07MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=14.40% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=323.4MiB / 512MiB
+11:16:13
+social-network-nginx-symfony-1 cpu=26.79% mem=122.4MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=202.66% mem=24.54MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=16.59% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=323.4MiB / 512MiB
+11:16:20
+social-network-nginx-symfony-1 cpu=26.69% mem=123.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=204.32% mem=24.8MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=15.11% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.09% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.08% mem=83.5MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.08% mem=322.2MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.08% mem=323.4MiB / 512MiB
+11:16:28
+social-network-nginx-symfony-1 cpu=0.00% mem=121.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=24.47MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=100.19% mem=917.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.12% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.15% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.71% mem=85.62MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.83% mem=324.9MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.11% mem=323.4MiB / 512MiB
+# symfony max-list-v32
+11:16:35
+social-network-nginx-symfony-1 cpu=29.23% mem=123.1MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=201.99% mem=24.53MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=58.55% mem=906.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.30% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.33% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.34% mem=325.6MiB / 512MiB
+11:16:43
+social-network-nginx-symfony-1 cpu=30.44% mem=124MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.41% mem=24.8MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=59.77% mem=907.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+11:16:50
+social-network-nginx-symfony-1 cpu=30.40% mem=123.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=202.42% mem=24.82MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=56.45% mem=907.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=103.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:16:58
+social-network-nginx-symfony-1 cpu=27.43% mem=123.4MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=200.92% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=59.73% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=103MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:17:05
+social-network-nginx-symfony-1 cpu=25.20% mem=123.1MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=203.96% mem=25.31MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=58.07% mem=907.2MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.22% mem=103.2MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:17:13
+# symfony rate-s200-l100
+social-network-nginx-symfony-1 cpu=3.46% mem=123.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=24.98% mem=24.97MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=6.99% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=103MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.05% mem=325.6MiB / 512MiB
+11:17:20
+social-network-nginx-symfony-1 cpu=3.23% mem=126.1MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=24.23% mem=24.7MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=3.53% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.45% mem=103.3MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:17:28
+social-network-nginx-symfony-1 cpu=3.55% mem=126.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=23.59% mem=24.46MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=7.56% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.10% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.13% mem=103MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.15% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.14% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.12% mem=325.6MiB / 512MiB
+11:17:36
+social-network-nginx-symfony-1 cpu=3.01% mem=126.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=23.73% mem=24.47MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=3.64% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.44% mem=103.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.33% mem=85.88MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.36% mem=324.8MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.36% mem=325.9MiB / 512MiB
+11:17:43
+social-network-nginx-symfony-1 cpu=3.18% mem=126.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=23.75% mem=24.47MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=7.56% mem=907MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=259.2MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=103MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:17:51
+social-network-nginx-symfony-1 cpu=3.38% mem=126.4MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=23.22% mem=24.46MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=3.78% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.65% mem=105.4MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.05% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+# symfony rate-s400-l200
+11:17:58
+social-network-nginx-symfony-1 cpu=6.10% mem=126.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=44.56% mem=24.97MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=10.09% mem=907MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.05% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:18:06
+social-network-nginx-symfony-1 cpu=6.68% mem=124.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=46.61% mem=24.48MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=8.35% mem=906.3MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.98% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:18:13
+social-network-nginx-symfony-1 cpu=7.09% mem=126.5MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=47.86% mem=24.75MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=10.62% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.05% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:18:21
+social-network-nginx-symfony-1 cpu=6.25% mem=126.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=45.43% mem=24.46MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=8.43% mem=906.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.59% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:18:28
+social-network-nginx-symfony-1 cpu=6.95% mem=126.9MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=47.82% mem=24.73MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=10.69% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.12% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.14% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.14% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.14% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.16% mem=325.6MiB / 512MiB
+11:18:36
+social-network-nginx-symfony-1 cpu=1.72% mem=121MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=24.45MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=71.90% mem=917.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.71% mem=105.9MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.34% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.34% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.33% mem=325.6MiB / 512MiB
+# symfony rate-s800-l400
+11:18:43
+social-network-nginx-symfony-1 cpu=11.59% mem=127MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=82.52% mem=24.98MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=15.96% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:18:51
+social-network-nginx-symfony-1 cpu=11.56% mem=127MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=84.10% mem=24.72MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=14.59% mem=906.5MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.97% mem=105.5MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:18:58
+social-network-nginx-symfony-1 cpu=12.80% mem=126.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=95.79% mem=24.52MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=17.99% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:19:06
+social-network-nginx-symfony-1 cpu=12.77% mem=126.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=95.76% mem=25MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=15.67% mem=906.6MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.06% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.52% mem=105.3MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:19:14
+social-network-nginx-symfony-1 cpu=12.42% mem=126.6MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=91.21% mem=24.73MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=17.68% mem=906.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+# symfony rate-s1600-l800
+11:19:21
+social-network-nginx-symfony-1 cpu=23.11% mem=128.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=160.94% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=25.38% mem=906.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.03% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:19:29
+social-network-nginx-symfony-1 cpu=22.99% mem=127.5MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=158.94% mem=25.03MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=27.94% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.08% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.11% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.09% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.11% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.10% mem=325.6MiB / 512MiB
+11:19:36
+social-network-nginx-symfony-1 cpu=23.18% mem=127.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=157.39% mem=24.54MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=26.20% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.00% mem=105.6MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.32% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.35% mem=325.6MiB / 512MiB
+11:19:44
+social-network-nginx-symfony-1 cpu=23.81% mem=127.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=160.78% mem=24.52MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=28.06% mem=906.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.04% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.04% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.04% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:19:51
+social-network-nginx-symfony-1 cpu=23.67% mem=127.7MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=158.77% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=26.09% mem=906.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.92% mem=105.3MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.18% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:19:59
+social-network-nginx-symfony-1 cpu=23.86% mem=127.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=157.98% mem=25.02MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=29.22% mem=906.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.07% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.10% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.17% mem=325.6MiB / 512MiB
+# symfony rate-s2400-l1200
+11:20:06
+social-network-nginx-symfony-1 cpu=30.12% mem=147.2MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.08% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=37.44% mem=906.9MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=3.45% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.07% mem=325.6MiB / 512MiB
+11:20:14
+social-network-nginx-symfony-1 cpu=26.42% mem=135.4MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=133.27% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=21.60% mem=906.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=3.31% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=3.32% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=3.40% mem=325.6MiB / 512MiB
+11:20:22
+social-network-nginx-symfony-1 cpu=30.04% mem=147.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=200.45% mem=24.52MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=37.51% mem=906.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.05% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=3.25% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.07% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:20:30
+social-network-nginx-symfony-1 cpu=29.50% mem=147.4MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=202.56% mem=24.8MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=39.80% mem=907.4MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.06% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.06% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.06% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.06% mem=325.6MiB / 512MiB
+11:20:37
+social-network-nginx-symfony-1 cpu=30.22% mem=146.8MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=205.46% mem=24.77MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=37.06% mem=906.7MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.04% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=2.76% mem=105.2MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.03% mem=85.59MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.03% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.04% mem=325.6MiB / 512MiB
+11:20:45
+social-network-nginx-symfony-1 cpu=0.00% mem=121.3MiB / 59.96GiB
+social-network-nginx-native-1 cpu=0.00% mem=120.9MiB / 59.96GiB
+social-network-php-symfony-1 cpu=0.00% mem=24.45MiB / 512MiB
+social-network-php-native-1 cpu=0.00% mem=19.6MiB / 512MiB
+social-network-tarantool-1 cpu=99.62% mem=917.8MiB / 1GiB
+social-network-dialogs-worker-3-1 cpu=0.07% mem=261.3MiB / 512MiB
+social-network-dialogs-worker-4-1 cpu=0.14% mem=105.1MiB / 512MiB
+social-network-dialogs-coordinator-1 cpu=0.05% mem=85.6MiB / 512MiB
+social-network-dialogs-worker-2-1 cpu=0.05% mem=324.4MiB / 512MiB
+social-network-dialogs-worker-1-1 cpu=0.08% mem=325.6MiB / 512MiB
