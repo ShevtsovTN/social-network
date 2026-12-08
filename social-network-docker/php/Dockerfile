@@ -12,11 +12,12 @@ FROM php:${PHP_VERSION}-fpm-alpine3.24 AS base
 
 ARG PHPREDIS_VERSION
 
+# pcntl: WebSocket-сервер (ДЗ «Онлайн-обновление ленты») ловит сигнал остановки и закрывает соединения с кодом 1001.
 # Опции pecl заданы явно (без igbinary, lzf, zstd, msgpack, lz4), иначе сборка ждёт ответа на вопросы.
 RUN set -eux; \
     apk add --no-cache libpq unzip; \
     apk add --no-cache --virtual .build-deps postgresql-dev $PHPIZE_DEPS; \
-    docker-php-ext-install -j"$(nproc)" pdo_pgsql opcache; \
+    docker-php-ext-install -j"$(nproc)" pdo_pgsql opcache pcntl; \
     pecl install -D 'enable-redis-igbinary="no" enable-redis-lzf="no" enable-redis-zstd="no" enable-redis-msgpack="no" enable-redis-lz4="no"' "redis-${PHPREDIS_VERSION}"; \
     docker-php-ext-enable redis; \
     apk del .build-deps; \

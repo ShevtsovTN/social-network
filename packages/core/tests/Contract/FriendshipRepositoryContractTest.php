@@ -78,6 +78,51 @@ abstract class FriendshipRepositoryContractTest extends TestCase
         self::assertSame([], $storage->friendships()->followerIdsOf(FeedFixture::userId(99), 10));
     }
 
+    public function testTellsWhichOfTheUsersFollowTheAuthor(): void
+    {
+        $storage = $this->createStorage();
+        FeedFixture::addUsers($storage, 1, 2, 3, 4, 5);
+        foreach ([1, 2] as $follower) {
+            $storage->friendships()->add(Friendship::between(FeedFixture::userId($follower), FeedFixture::userId(5)));
+        }
+        // Пользователь 5 читает пользователя 4, но не наоборот.
+        $storage->friendships()->add(Friendship::between(FeedFixture::userId(5), FeedFixture::userId(4)));
+
+        // Среди спрошенных есть большая порция неизвестных пользователей: они просто никого не читают.
+        $asked = array_map(FeedFixture::userId(...), [3, 2, 4, 1, ...range(100, 599)]);
+        $followers = self::values($storage->friendships()->followersAmong(FeedFixture::userId(5), $asked));
+        sort($followers);
+
+        self::assertSame([FeedFixture::userId(1)->value, FeedFixture::userId(2)->value], $followers);
+    }
+
+    public function testOnlyTheAskedUsersAreReportedAsFollowers(): void
+    {
+        $storage = $this->createStorage();
+        FeedFixture::addUsers($storage, 1, 2, 5);
+        foreach ([1, 2] as $follower) {
+            $storage->friendships()->add(Friendship::between(FeedFixture::userId($follower), FeedFixture::userId(5)));
+        }
+
+        self::assertSame(
+            [FeedFixture::userId(2)->value],
+            self::values($storage->friendships()->followersAmong(FeedFixture::userId(5), [FeedFixture::userId(2)])),
+        );
+        self::assertSame([], $storage->friendships()->followersAmong(FeedFixture::userId(5), []));
+        self::assertSame([], $storage->friendships()->followersAmong(FeedFixture::userId(9), [FeedFixture::userId(1)]));
+    }
+
+    public function testARemovedFriendshipIsNoLongerReported(): void
+    {
+        $storage = $this->createStorage();
+        FeedFixture::addUsers($storage, 1, 5);
+        $storage->friendships()->add(Friendship::between(FeedFixture::userId(1), FeedFixture::userId(5)));
+
+        $storage->friendships()->remove(FeedFixture::userId(1), FeedFixture::userId(5));
+
+        self::assertSame([], $storage->friendships()->followersAmong(FeedFixture::userId(5), [FeedFixture::userId(1)]));
+    }
+
     public function testFollowersAreSortedByIdAndLimited(): void
     {
         $storage = $this->createStorage();

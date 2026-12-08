@@ -6,6 +6,7 @@ namespace SocialNetwork\SymfonyApp\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use SocialNetwork\Core\Application\Feed\Event\PostEdited;
+use SocialNetwork\Core\Application\Feed\Event\PostFanOutContinued;
 use SocialNetwork\CoreContract\FeedFixture;
 use SocialNetwork\SymfonyApp\Infrastructure\Queue\FeedEventSerializer;
 use SocialNetwork\SymfonyApp\Infrastructure\Queue\RedisFeedEventConsumer;
@@ -112,6 +113,19 @@ final class RedisFeedEventConsumerBehaviourTest extends TestCase
         } finally {
             ini_set('error_log', $previous === false ? '' : $previous);
         }
+    }
+
+    public function testAFanOutTaskIsNotLostSilentlyWhenRedisIsDown(): void
+    {
+        $publisher = new RedisFeedEventPublisher(
+            new RedisConnection('127.0.0.1', 1, '', false, 0.2, 0.2),
+            new RedisKeyspace('test:down'),
+            new FeedEventSerializer(),
+        );
+
+        $this->expectException(\RedisException::class);
+
+        $publisher->enqueue(new PostFanOutContinued(FeedFixture::postId(1), FeedFixture::userId(1), FeedFixture::userId(2)));
     }
 
     public function testPublishesIntoTheStreamOfItsKeyspace(): void

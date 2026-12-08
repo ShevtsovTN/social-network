@@ -14,6 +14,9 @@
   список id `get-ids.csv` (генерируется `make bench-get-ids`, в git не хранится), для ленты постов `feed.sh`/`feed.js`/`post.js`
   (`make bench-feed`; фаза nocache блокирует Redis сменой пароля, а не остановкой: остановленный контейнер даёт секунду на DNS),
   `fanout-latency.sh` (`make bench-fanout`) и `explain-feed.sql` (`make explain-feed`),
+  для онлайн-обновления ленты `realtime.sh`/`realtime.js` (`make bench-realtime`: соединения, доставка и «эффект Леди
+  Гаги»; скрипт пересоздаёт процессы только с `PHP_BUILD_TARGET=bench`, свои подписки и посты удаляет, Redis сбрасывает;
+  `realtime-data.json` с токенами не в git; отчёт `docs/homework-realtime/`),
   образ для графиков `plot/` (matplotlib). Для диалогов (ДЗ «Шардинг диалогов»): `dialog.js` (k6: поток отправок и чтений
   с перекосом на горячий диалог и «Леди Гагу»), `dialog-users.sh` (`make bench-dialog-users`, `dialog-users.csv` не в git),
   `dialog-reshard.sh` (`make bench-dialog-reshard`: решардинг под нагрузкой, разбор в `dialog-report.py`), `dialog-skew.sh`
@@ -33,8 +36,17 @@
   Один сервис `redis` на оба приложения; ключи, стрим и consumer group разделяет `REDIS_KEY_PREFIX` (`native`, `symfony`).
   `make redis-cli`, `make redis-flush`. Воркеры ленты `worker-native` (`php bin/feed-worker.php`) и `worker-symfony`
   (`php bin/console feed:work`, `user: www-data`: консоль от root оставила бы в `APP_VAR_DIR` файлы, которые php-fpm не перезапишет)
-  на образе и коде приложения: `init: true`, `restart: unless-stopped`, лимиты 1 CPU и 256 МБ у обоих; входят в `make up` и
+  на образе и коде приложения: `init: true`, `restart: unless-stopped`, лимиты 1 CPU и 256 МБ у обоих; число процессов `FEED_WORKERS` (одинаково у обоих, по умолчанию 1); входят в `make up` и
   `make bench-up`; `make worker-restart`, `make worker-logs`. В dev воркер Symfony работает с `APP_ENV=dev`, как `php-symfony`.
+- RabbitMQ (ДЗ «Онлайн-обновление ленты», только compose): сервис `rabbitmq` (`rabbitmq:4.4.1-management`, без своего
+  конфига и тома) доставляет новые посты WebSocket-серверам. Учётная запись и лимиты в `.env` (`RABBITMQ_*`), веб-интерфейс
+  :15672. Exchange приложения задаёт `RABBITMQ_EXCHANGE`. php-fpm к нему не подключается; воркеры ленты зависят только
+  от запуска контейнера (`service_started`), чтобы без брокера ленты обновлялись.
+- WebSocket-серверы `ws-native` и `ws-symfony` (тот же образ и код): `memory_limit=192M`, лимиты `WS_CPUS`/`WS_MEMORY`,
+  число процессов `WS_REPLICAS` (одинаково у обоих), `init: true`; в PHP-образе для них `pcntl`. `make ws-restart`,
+  `make ws-logs`. В `nginx/native.conf` и `symfony.conf` путь `/post/feed/posted`: `map` берёт id из токена, upstream
+  `hash` (не `consistent`) с `resolve`, `proxy_connect_timeout 2s`. После смены адреса контейнера nginx до ~5 с отвечает
+  502/504. В `nginx.conf` `worker_connections 8192` и `worker_rlimit_nofile 16384` (общие с REST).
 - `monitoring/`: `prometheus.yml` и провижининг Grafana (datasource, дашборды в `grafana/dashboards/`). Сервисы
   (Prometheus, postgres_exporter ×3, redis_exporter, cAdvisor, Grafana) в compose-профиле `monitoring`: `make monitoring-up`; в замеры и
   в обычный `make up` не входят. postgres_exporter ходит под ролью `exporter` (`pg_monitor`, `010_monitoring.sh`), redis_exporter

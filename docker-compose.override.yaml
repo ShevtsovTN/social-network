@@ -28,6 +28,18 @@ services:
       APP_ENV: dev
       APP_DEBUG: "1"
 
+  # WebSocket-серверы, как и воркеры, держат код в памяти: после правок make ws-restart.
+  ws-native:
+    volumes:
+      - .:/app
+
+  ws-symfony:
+    volumes:
+      - .:/app
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+
   php-symfony:
     volumes:
       - .:/app

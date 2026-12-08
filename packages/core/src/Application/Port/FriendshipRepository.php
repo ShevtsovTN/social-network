@@ -26,4 +26,13 @@ interface FriendshipRepository
      * @return list<UserId>
      */
     public function followerIdsOf(UserId $authorId, int $limit, ?UserId $after = null): array;
+
+    /**
+     * Те из $users, у кого $authorId сейчас в друзьях. Порядок не гарантирован. Пустой список даёт пустой список.
+     *
+     * @param list<UserId> $users без повторов
+     *
+     * @return list<UserId>
+     */
+    public function followersAmong(UserId $authorId, array $users): array;
 }

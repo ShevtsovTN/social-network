@@ -1,0 +1,81 @@
+{
+  "asyncapi": "2.6.0",
+  "info": {
+    "title": "Social Network Async API",
+    "version": "1.0.0",
+    "description": "Асинхронный контракт социальной сети: обновление ленты постов друзей в реальном времени по WebSocket (ДЗ «Онлайн-обновление ленты»). Этот файл — источник истины; apps/native и apps/symfony реализуют его идентично. Взят из спецификации OTUS (https://github.com/OtusTeam/highload/blob/master/homework/asyncapi.json): канал и имена полей сообщения сохранены, в том числе author_user_id в snake_case рядом с postId и postText (в REST этой сети, docs/openapi.json, то же поле называется authorUserId). Дополнения к спецификации OTUS описаны в description серверов, канала и сообщения: два адреса серверов, передача токена из браузера, отказы при подключении, лимит соединений и гарантии доставки; все поля сообщения объявлены обязательными."
+  },
+  "defaultContentType": "application/json",
+  "servers": {
+    "native": {
+      "url": "localhost:8081",
+      "protocol": "ws",
+      "description": "Приложение на чистом PHP: тот же адрес, что у его REST API.",
+      "security": [{ "userToken": [] }]
+    },
+    "symfony": {
+      "url": "localhost:8082",
+      "protocol": "ws",
+      "description": "Приложение на Symfony: тот же адрес, что у его REST API.",
+      "security": [{ "userToken": [] }]
+    }
+  },
+  "channels": {
+    "/post/feed/posted": {
+      "description": "Канал для быстрого обновления ленты постов от друзей пользователя. Путь канала — путь URL подключения, например ws://localhost:8081/post/feed/posted; владельца ленты определяет токен.\n\nАвторизация: токен из POST /login в заголовке «Authorization: Bearer <token>». Браузерный WebSocket не умеет задавать этот заголовок, поэтому токен можно передать подпротоколами: new WebSocket(url, ['bearer', token]), то есть «Sec-WebSocket-Protocol: bearer, <token>»; сервер в ответ выбирает подпротокол «bearer». Токен в URL не принимается. Токен проверяется только при подключении.\n\nОтказы при подключении (HTTP-статус вместо переключения протокола, тело ответа в контракт не входит): 401 — токена нет или он неверен; 429 — у пользователя уже открыто 5 соединений с этим процессом сервера (браузер не показывает этот статус клиентскому коду); 503 — сервер не может подписаться на события или уже держит 900 соединений.\n\nПроцессов сервера может быть несколько; nginx направляет все соединения пользователя в один из них, пока набор процессов не меняется, поэтому и отказ 503 из-за переполнения сохраняется для этого пользователя, пока в его процессе не освободится место.\n\nКанал только для чтения: клиент не отправляет сообщений, соединение, приславшее сообщение, сервер закрывает с кодом 1008. Сервер периодически отправляет ping, клиент отвечает pong (браузер делает это сам). При остановке сервер закрывает соединения с кодом 1001, при потере связи с источником событий — с кодом 1012; в обоих случаях клиенту следует переподключиться.",
+      "subscribe": {
+        "operationId": "postFeedPosted",
+        "summary": "Событие публикации поста одного из друзей пользователя",
+        "description": "Событие получают только те, кто добавил автора в друзья (дружба односторонняя) и подключён в момент раздачи; все соединения такого пользователя получают его копию. Автор не получает свои посты. Об изменении и удалении постов события не отправляются.\n\nДоставка асинхронная и без гарантий: событие может потеряться или прийти повторно, порядок событий не гарантируется. Повторы клиент отсеивает по postId, а пропущенное (в том числе за время без соединения) дочитывает через GET /post/feed.",
+        "message": { "$ref": "#/components/messages/Post" }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "userToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Токен, полученный из метода REST API POST /login. Передача из браузера описана в description канала."
+      }
+    },
+    "schemas": {
+      "PostId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Идентификатор поста",
+        "example": "1d535fd6-7521-4cb1-aa6d-031be7123c4d"
+      },
+      "PostText": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "description": "Текст поста",
+        "example": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      },
+      "UserId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Идентификатор пользователя",
+        "example": "e4d2e6b0-cde2-42c5-aac3-0b8316f21e58"
+      }
+    },
+    "messages": {
+      "Post": {
+        "messageId": "post",
+        "summary": "Новый пост друга",
+        "description": "Одно текстовое сообщение WebSocket с объектом JSON. Имя author_user_id в snake_case сохранено из спецификации OTUS.",
+        "payload": {
+          "type": "object",
+          "required": ["postId", "postText", "author_user_id"],
+          "additionalProperties": false,
+          "properties": {
+            "postId": { "$ref": "#/components/schemas/PostId" },
+            "postText": { "$ref": "#/components/schemas/PostText" },
+            "author_user_id": { "$ref": "#/components/schemas/UserId" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,8 @@ namespace SocialNetwork\Core\Application\Feed\Event;
 
 /**
  * Событие, после которого нужно обновить ленты. Публикуется use case'ами после записи в PostgreSQL
- * и обрабатывается воркером асинхронно (ApplyFeedEvent). Реализаций ровно пять, см. соседние классы.
+ * и обрабатывается воркером асинхронно (ApplyFeedEvent). Реализаций ровно шесть, см. соседние классы
+ * (PostFanOutContinued ставит в очередь сам воркер).
  */
 interface FeedEvent
 {

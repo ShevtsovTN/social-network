@@ -7,6 +7,10 @@
 **/.phpunit.result.cache
 apps/symfony/var/
 
+# Токены участников замера WebSocket (make bench-realtime) и пробные прогоны.
+social-network-docker/bench/realtime-data.json
+docs/homework-realtime/results/smoke/
+
 # Пробные прогоны харнесса замеров ленты (make bench-feed PHASE=smoke) в репозиторий не попадают.
 docs/homework-feed/results/smoke/
 

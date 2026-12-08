@@ -73,6 +73,14 @@ export function createApi(getBackend) {
         searchUsers: (firstName, lastName) => request('GET', `/user/search?${new URLSearchParams({ first_name: firstName, last_name: lastName })}`),
         /** @returns {Promise<null>} */
         sendMessage: (token, userId, text) => request('POST', `/dialog/${encodeURIComponent(userId)}/send`, { text }, token),
+        /** @returns {Promise<null>} */
+        setFriend: (token, userId) => request('PUT', `/friend/set/${encodeURIComponent(userId)}`, undefined, token),
+        /** @returns {Promise<null>} */
+        deleteFriend: (token, userId) => request('PUT', `/friend/delete/${encodeURIComponent(userId)}`, undefined, token),
+        /** @returns {Promise<{id: string}>} */
+        createPost: (token, text) => request('POST', '/post/create', { text }, token),
+        /** @returns {Promise<Array<{id: string, text: string, authorUserId: string}>>} посты друзей, новые первыми */
+        getFeed: (token, { offset, limit }) => request('GET', `/post/feed?${new URLSearchParams({ offset: String(offset), limit: String(limit) })}`, undefined, token),
         /**
          * Страница диалога: не больше limit самых новых сообщений, идущих раньше сообщения before.
          *
