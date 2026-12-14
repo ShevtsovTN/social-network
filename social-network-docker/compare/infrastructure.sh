@@ -41,6 +41,11 @@ files=(
     src/Infrastructure/Security/RandomMessageIdGenerator.php
     tests/Integration/PdoMessageRepositoryTest.php
     tests/Integration/RandomMessageIdGeneratorTest.php
+    src/Infrastructure/Tarantool/TarantoolClientFactory.php
+    src/Infrastructure/Tarantool/CloseConnectionOnFailure.php
+    tests/Integration/TarantoolClientFactoryTest.php
+    src/Infrastructure/Persistence/TarantoolMessageRepository.php
+    tests/Integration/TarantoolMessageRepositoryTest.php
     src/Infrastructure/RabbitMq/RabbitMqSettings.php
     src/Infrastructure/RabbitMq/PostExchange.php
     src/Infrastructure/RabbitMq/PostNotificationSerializer.php

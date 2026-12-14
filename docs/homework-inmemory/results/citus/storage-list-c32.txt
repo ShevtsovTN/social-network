@@ -1,0 +1,17 @@
+pgbench (17.10 (Debian 17.10-1.pgdg13+1))
+transaction type: /scripts/list.sql
+scaling factor: 1
+query mode: prepared
+number of clients: 32
+number of threads: 8
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 110714
+number of failed transactions: 0 (0.000%)
+latency average = 8.663 ms
+initial connection time = 39.314 ms
+tps = 3693.667476 (without initial connection time)
+statement latencies in milliseconds and failures:
+         0.000           0  \set n random(1, 10000)
+         2.899           0  SELECT dialog_id FROM bench_dialog_pick WHERE n = :n 
+         5.753           0  SELECT id, sender_id, recipient_id, text, created_at FROM dialog_messages WHERE dialog_id = :dialog_id ORDER BY id DESC LIMIT 5

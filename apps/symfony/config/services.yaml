@@ -1,4 +1,6 @@
 parameters:
+  # Хранилище сообщений диалогов (ДЗ «Применение In-Memory СУБД»): citus или tarantool.
+  env(DIALOGS_STORAGE): citus
   # Имя потребителя очереди, если в окружении нет HOSTNAME (в контейнере его задаёт docker).
   feed.worker.consumer_name_fallback: feed-worker
 
@@ -100,8 +102,35 @@ services:
   SocialNetwork\SymfonyApp\Infrastructure\Persistence\PdoMessageRepository:
     arguments:
       $connection: '@pdo.dialogs'
+
+  # Tarantool (ДЗ «Применение In-Memory СУБД»): приложение только вызывает UDF dialogs.send и dialogs.list под пользователем
+  # с правом execute на них. Клиент подключается при первом запросе, соединение постоянное (php-fpm).
+  tarantool.client:
+    class: Tarantool\Client\Client
+    factory: ['SocialNetwork\SymfonyApp\Infrastructure\Tarantool\TarantoolClientFactory', 'create']
+    arguments:
+      - '%env(TARANTOOL_HOST)%'
+      - '%env(int:TARANTOOL_PORT)%'
+      - '%env(TARANTOOL_USER)%'
+      - '%env(TARANTOOL_PASSWORD)%'
+      - true
+
+  SocialNetwork\SymfonyApp\Infrastructure\Persistence\TarantoolMessageRepository:
+    arguments:
+      $client: '@tarantool.client'
+
+  # Хранилище сообщений выбирает DIALOGS_STORAGE: оба варианта реализуют один порт и проходят один contract-тест.
+  # Локатор создаёт только выбранный сервис, поэтому подключение к второму хранилищу не открывается.
+  dialogs.message_repositories:
+    class: Symfony\Component\DependencyInjection\ServiceLocator
+    arguments:
+      - citus: '@SocialNetwork\SymfonyApp\Infrastructure\Persistence\PdoMessageRepository'
+        tarantool: '@SocialNetwork\SymfonyApp\Infrastructure\Persistence\TarantoolMessageRepository'
+    tags: ['container.service_locator']
+
   SocialNetwork\Core\Application\Port\MessageRepository:
-    alias: SocialNetwork\SymfonyApp\Infrastructure\Persistence\PdoMessageRepository
+    factory: ['@dialogs.message_repositories', 'get']
+    arguments: ['%env(DIALOGS_STORAGE)%']
 
   SocialNetwork\SymfonyApp\Infrastructure\Security\RandomMessageIdGenerator: ~
   SocialNetwork\Core\Application\Port\MessageIdGenerator:

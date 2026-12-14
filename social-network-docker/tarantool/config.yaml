@@ -1,0 +1,30 @@
+# Tarantool 3 (ДЗ «Применение In-Memory СУБД»): один экземпляр, хранилище сообщений диалогов.
+# Схема, UDF и пользователи создаются dialogs.lua при каждом старте (повторяемо).
+# Часть параметров переопределяется окружением контейнера (TT_<ПАРАМЕТР> приоритетнее файла):
+# TT_MEMTX_MEMORY (память под данные, байт) и TT_WAL_MODE (write | fsync), см. docker-compose.yaml.
+iproto:
+  listen:
+    - uri: '0.0.0.0:3301'
+
+memtx:
+  # Около 75% от лимита контейнера (1 ГБ): остальное — индексы и служебные структуры, снапшот (fork) и сам процесс.
+  memory: 805306368
+
+wal:
+  # write — запись в файл без fsync на каждую транзакцию (по умолчанию в Tarantool), fsync — как коммит PostgreSQL.
+  mode: write
+
+snapshot:
+  by:
+    interval: 3600
+
+app:
+  # Каталог монтируется в /opt/tarantool/default (docker-compose.yaml); относительный путь считался бы от рабочего каталога процесса.
+  file: /opt/tarantool/default/dialogs.lua
+
+groups:
+  group-001:
+    replicasets:
+      replicaset-001:
+        instances:
+          instance-001: {}

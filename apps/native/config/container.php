@@ -19,6 +19,7 @@ use SocialNetwork\Core\Application\GetFeed\GetFeedHandler;
 use SocialNetwork\Core\Application\GetPost\GetPostHandler;
 use SocialNetwork\Core\Application\GetUser\GetUserHandler;
 use SocialNetwork\Core\Application\Login\LoginHandler;
+use SocialNetwork\Core\Application\Port\MessageRepository;
 use SocialNetwork\Core\Application\ProcessNextFeedEvent\ProcessNextFeedEventHandler;
 use SocialNetwork\Core\Application\RegisterUser\RegisterUserHandler;
 use SocialNetwork\Core\Application\RemoveFriend\RemoveFriendHandler;
@@ -31,6 +32,7 @@ use SocialNetwork\NativeApp\Infrastructure\Persistence\PdoFriendshipRepository;
 use SocialNetwork\NativeApp\Infrastructure\Persistence\PdoMessageRepository;
 use SocialNetwork\NativeApp\Infrastructure\Persistence\PdoPostRepository;
 use SocialNetwork\NativeApp\Infrastructure\Persistence\PdoUserRepository;
+use SocialNetwork\NativeApp\Infrastructure\Persistence\TarantoolMessageRepository;
 use SocialNetwork\NativeApp\Infrastructure\Persistence\PrimaryFallbackUserRepository;
 use SocialNetwork\NativeApp\Infrastructure\Queue\FeedEventSerializer;
 use SocialNetwork\NativeApp\Infrastructure\Queue\RedisFeedEventConsumer;
@@ -47,6 +49,7 @@ use SocialNetwork\NativeApp\Infrastructure\Redis\RedisPostCache;
 use SocialNetwork\NativeApp\Infrastructure\Security\Argon2PasswordHasher;
 use SocialNetwork\NativeApp\Infrastructure\Security\HmacTokenService;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomMessageIdGenerator;
+use SocialNetwork\NativeApp\Infrastructure\Tarantool\TarantoolClientFactory;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomPostIdGenerator;
 use SocialNetwork\NativeApp\Infrastructure\Security\RandomUserIdGenerator;
 use SocialNetwork\NativeApp\Infrastructure\StderrLogger;
@@ -72,6 +75,7 @@ use SocialNetwork\NativeApp\Presentation\Http\Routing\Router;
 use SocialNetwork\NativeApp\Presentation\WebSocket\PostFeedAcceptor;
 use SocialNetwork\NativeApp\Presentation\WebSocket\PostFeedServer;
 use SocialNetwork\NativeApp\Presentation\WebSocket\ReaderConnections;
+use Tarantool\Client\Client;
 
 $requireEnv = static function (string $name): string {
     $value = getenv($name);
@@ -153,7 +157,21 @@ $dialogsConnection = $once(static fn (): PDO => PdoConnectionFactory::create(
     $requireEnv('DB_USER'),
     $requireEnv('DB_PASSWORD'),
 ));
-$messages = $once(static fn (): PdoMessageRepository => new PdoMessageRepository($dialogsConnection()));
+// Хранилище сообщений выбирает DIALOGS_STORAGE (ДЗ «Применение In-Memory СУБД»): citus (по умолчанию) или tarantool.
+// Оба варианта реализуют один порт MessageRepository и проходят один contract-тест; контракт HTTP не меняется.
+// Tarantool: приложение только вызывает UDF dialogs.send и dialogs.list под пользователем с правом execute на них.
+$tarantoolClient = $once(static fn (): Client => TarantoolClientFactory::create(
+    $requireEnv('TARANTOOL_HOST'),
+    (int) $requireEnv('TARANTOOL_PORT'),
+    $requireEnv('TARANTOOL_USER'),
+    $requireEnv('TARANTOOL_PASSWORD'),
+    true,
+));
+$messages = $once(static fn (): MessageRepository => match (getenv('DIALOGS_STORAGE') ?: 'citus') {
+    'citus' => new PdoMessageRepository($dialogsConnection()),
+    'tarantool' => new TarantoolMessageRepository($tarantoolClient()),
+    default => throw new RuntimeException('DIALOGS_STORAGE must be citus or tarantool.'),
+});
 $messageIdGenerator = $once(static fn (): RandomMessageIdGenerator => new RandomMessageIdGenerator());
 
 // Redis: кэш ленты и очередь событий. Ключи, стрим и группа с префиксом приложения: native и symfony не делят данные.

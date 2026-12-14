@@ -105,6 +105,7 @@ make reset-db && make up      # удалить данные БД и примен
 | frontend   | http://localhost:8080 | `FRONTEND_PORT`     |
 | PostgreSQL | localhost:5432        | `POSTGRES_PORT`     |
 | Citus (диалоги) | localhost:5440   | `DIALOGS_POSTGRES_PORT` |
+| Tarantool (диалоги, in-memory) | localhost:3301 | `TARANTOOL_PORT` |
 
 Схема БД из `db/migrations` применяется автоматически только при первом старте на пустом томе.
 
@@ -303,6 +304,27 @@ make bench-realtime                # нагрузка k6 (после make bench-
 - Веб-интерфейс RabbitMQ: <http://localhost:15672> (`RABBITMQ_USER` и `RABBITMQ_PASSWORD` из `.env`).
 - Если `.env` создан раньше, добавьте в него из `.env.example` переменные `RABBITMQ_*` (остальные новые имеют значения по
   умолчанию), затем `make install && make up`: в PHP-образе появилось расширение `pcntl`.
+
+## In-Memory СУБД для диалогов (ДЗ «Применение In-Memory СУБД», ветка `homework-inmemory`)
+
+Отчёт: [`docs/homework-inmemory/README.md`](docs/homework-inmemory/README.md).
+
+Сообщения диалогов можно хранить в Tarantool вместо Citus. Хранилище выбирает `DIALOGS_STORAGE` в `.env`: `citus` (по умолчанию) или
+`tarantool`; HTTP-контракт тот же. Логика хранения (`dialogs.send`, `dialogs.list`) написана на Lua и выполняется в Tarantool
+(`social-network-docker/tarantool/`), приложения только вызывают эти функции и не могут обращаться к space напрямую.
+Сервис `tarantool` поднимается вместе со стеком (`make up`); по умолчанию с WAL `write` (`TARANTOOL_WAL_MODE=fsync` включает `fsync` на каждую запись), 1 CPU и 1 ГБ.
+
+```
+make seed-dialogs-tarantool      # скопировать сообщения из Citus в Tarantool (нужен make seed-dialogs)
+make verify-dialogs-tarantool    # сверить копию с Citus
+# DIALOGS_STORAGE=tarantool в .env, затем make up (пересоздаёт php)
+make tarantool-status            # режим WAL, память, число сообщений
+make tarantool-test              # проверка UDF и прав (очищает space)
+make bench-dialog PHASE=имя      # замер через HTTP (k6); STORAGE=tarantool для Tarantool
+make bench-dialog-storage STORAGE=tarantool PHASE=имя   # замер хранилища мимо PHP
+```
+
+Остальные цели (`tarantool-durability`, `tarantool-restart`, `tarantool-memory`) и порядок воспроизведения замеров: раздел 9 отчёта.
 
 ## Тесты
 
@@ -542,4 +564,5 @@ Xdebug есть только в dev-образе и по умолчанию вы
 - `homework-indexes/`: отчёт ДЗ «Производительность индексов» (`README.md`), графики, итоги k6 и EXPLAIN.
 - `homework-feed/`: отчёт ДЗ «Лента постов» (`README.md`), итоги k6 и планы запросов (`results/`, `explain/`).
 - `homework-sharding/`: отчёт ДЗ «Шардинг диалогов» (`README.md`), итоги замеров в `results/`, график в `img/`.
+- `homework-inmemory/`: отчёт ДЗ «Применение In-Memory СУБД» (`README.md`), итоги замеров и опытов в `results/`.
 - `homework-replication/`: отчёт ДЗ «Репликация» (`README.md`), итоги k6 и экспериментов в `results/`, скриншоты дашбордов в `img/`.

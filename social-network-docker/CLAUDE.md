@@ -21,7 +21,7 @@
   с перекосом на горячий диалог и «Леди Гагу»), `dialog-users.sh` (`make bench-dialog-users`, `dialog-users.csv` не в git),
   `dialog-reshard.sh` (`make bench-dialog-reshard`: решардинг под нагрузкой, разбор в `dialog-report.py`), `dialog-skew.sh`
   и `.sql` (`make dialogs-skew`), `dialog-scale.sh` и `.sql` (`make bench-dialog-scale`: pgbench прямо на координатор при 2–4
-  воркерах, отдельный проект compose `social-network-scale`, после замера удаляется). Пока идёт нагрузка, скрипт эксперимента читает только метаданные кластера: подсчёт строк
+  воркерах, отдельный проект compose `social-network-scale`, после замера удаляется). Для ДЗ «In-Memory СУБД»: `dialog.sh` (`make bench-dialog`: k6 через HTTP для `STORAGE=citus|tarantool`, потолок и потоки отправок и чтений, свои сообщения удаляет; хранилище должно совпадать с `DIALOGS_STORAGE` контейнеров php), `dialog-storage.sh` (pgbench на координатор Citus мимо PHP) и `dialog-storage-tarantool.sh` с `dialog-storage.lua` (тот же замер для Tarantool, `make bench-dialog-storage STORAGE=…`), `tarantool-durability.sh`, `tarantool-restart.sh`, `tarantool-memory.sh` (опыты надёжности и памяти); итоги в `docs/homework-inmemory/results/`. Пока идёт нагрузка, скрипт эксперимента читает только метаданные кластера: подсчёт строк
   в шардах сам портит задержки. В приложения не входят.
 - `replication/`: операционные скрипты репликации: `status.sh` (`make repl-status`), `sync-mode.sh` (`make repl-sync`,
   `make repl-async`: кворумная синхронная репликация `ANY 1 (replica1, replica2)` и обратно). Штатный режим кластера: async.
@@ -62,6 +62,15 @@
   сообщения). Сервисы `dialogs-coordinator`, `dialogs-worker-1`, `dialogs-worker-2` входят в `make up` и
   `make bench-up`, `dialogs-worker-3` и `dialogs-worker-4` (узел под шард горячего диалога) только в профиле `reshard`. Лимиты: `DIALOGS_WORKER_*` одинаковы у всех воркеров,
   `DIALOGS_COORDINATOR_*` у координатора; на хосте открыт только координатор (`DIALOGS_POSTGRES_PORT`, 5440).
+- `tarantool/` (ДЗ «Применение In-Memory СУБД»): `config.yaml` (Tarantool 3: один экземпляр, memtx, WAL, снапшоты; `TT_MEMTX_MEMORY` и
+  `TT_WAL_MODE` из окружения compose приоритетнее файла), `dialogs.lua` (при каждом старте повторяемо создаёт space `dialog_messages`,
+  UDF `dialogs.send` и `dialogs.list` с `setuid`, пользователя приложения с правом `execute` только на них и пароль `admin`; пароли из окружения),
+  `test-udf.lua` (`make tarantool-test`: проверка UDF и прав, очищает space), `uuid-order-check.lua` (проверка порядка типа `uuid`).
+  `load-messages.lua` и `verify-messages.lua` (копия сообщений из Citus и сверка, обёртки в `db/dialogs/seed/`; загрузка под admin пакетами в
+  обход UDF, 2,1 млн строк за 17 с).
+  Каталог монтируется в `/opt/tarantool/default`, данные в томе `tarantool-data`. Сервис `tarantool` входит в `make up` и `make bench-up`;
+  лимиты `TARANTOOL_CPUS` и `TARANTOOL_MEMORY`. Tarantool работает на LuaJIT: нет `math.type` и оператора `//`, большие целые приходят как cdata.
+  `make tarantool-console`, `make tarantool-status`.
 - `compare/`: `compare.php` (`make compare`, сверка HTTP-ответов native и symfony, включая друзей, посты, ленту и диалоги) и
   `infrastructure.sh` (`make compare-infrastructure`, сверка Infrastructure ленты и диалогов в двух копиях после нормализации namespace).
 - `docker-compose.yaml`, `docker-compose.override.yaml` и `.env` лежат в корне репозитория, не здесь.

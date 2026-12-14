@@ -22,6 +22,13 @@ x-php-app: &php-app
     # Сообщения диалогов: координатор кластера Citus (ДЗ «Шардинг диалогов»). База, пользователь и пароль те же.
     DIALOGS_DB_HOST: dialogs-coordinator
     DIALOGS_DB_PORT: "5432"
+    # Хранилище сообщений диалогов (ДЗ «Применение In-Memory СУБД»): citus (кластер выше) или tarantool.
+    # В Tarantool приложение ходит под пользователем с правом execute только на UDF dialogs.*.
+    DIALOGS_STORAGE: ${DIALOGS_STORAGE:-citus}
+    TARANTOOL_HOST: tarantool
+    TARANTOOL_PORT: "3301"
+    TARANTOOL_USER: ${TARANTOOL_USER:-dialogs_app}
+    TARANTOOL_PASSWORD: ${TARANTOOL_PASSWORD}
     DB_NAME: ${POSTGRES_DB}
     DB_USER: ${POSTGRES_USER}
     DB_PASSWORD: ${POSTGRES_PASSWORD}
@@ -43,6 +50,8 @@ x-php-app: &php-app
     haproxy:
       condition: service_started
     redis:
+      condition: service_healthy
+    tarantool:
       condition: service_healthy
   # Короткие таймауты резолвера: имя остановленного или убитого контейнера (например, аварийного primary)
   # Docker разрешает 5 секунд, libpq пробует дважды, и воркер php-fpm висит 10 секунд на каждой попытке подключения.
@@ -296,6 +305,37 @@ services:
         limits:
           cpus: "${REDIS_CPUS:-1}"
           memory: ${REDIS_MEMORY:-512M}
+    networks:
+      - backend
+
+  # --- Tarantool: хранилище сообщений диалогов в памяти (ДЗ «Применение In-Memory СУБД») ---
+  # Один экземпляр, memtx + WAL + снапшоты (том tarantool-data). Схема, UDF и пользователи создаются
+  # social-network-docker/tarantool/dialogs.lua при каждом старте. Режим WAL и память переопределяются окружением
+  # (TARANTOOL_WAL_MODE: write | fsync, TARANTOOL_MEMTX_MEMORY в байтах); их значения указываются в каждом замере.
+  # Хранилище диалогов выбирается DIALOGS_STORAGE в приложениях; Citus остаётся вторым вариантом.
+  tarantool:
+    image: tarantool/tarantool:3.9.0
+    environment:
+      TT_MEMTX_MEMORY: ${TARANTOOL_MEMTX_MEMORY:-805306368}
+      TT_WAL_MODE: ${TARANTOOL_WAL_MODE:-write}
+      TARANTOOL_USER: ${TARANTOOL_USER:-dialogs_app}
+      TARANTOOL_PASSWORD: ${TARANTOOL_PASSWORD}
+      TARANTOOL_ADMIN_PASSWORD: ${TARANTOOL_ADMIN_PASSWORD}
+    volumes:
+      - ./social-network-docker/tarantool:/opt/tarantool/default:ro
+      - tarantool-data:/var/lib/tarantool
+    ports:
+      - "${TARANTOOL_PORT:-3301}:3301"
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'return box.info.status' | console | grep -q running"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        limits:
+          cpus: "${TARANTOOL_CPUS:-1}"
+          memory: ${TARANTOOL_MEMORY:-1G}
     networks:
       - backend
 
@@ -611,6 +651,7 @@ volumes:
   pgdata-dialogs-worker-2:
   pgdata-dialogs-worker-3:
   pgdata-dialogs-worker-4:
+  tarantool-data:
   prometheus-data:
   grafana-data:
 
